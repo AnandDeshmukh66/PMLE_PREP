@@ -62,7 +62,7 @@ export default async function TheoryPage({ params, searchParams }: { params: Pro
       <TheoryBoard
         items={items}
         domains={domains.map((d) => ({ number: d.number, title: d.title, weight: d.weightPercent ?? 0 }))}
-        initial={{ domain: dom >= 1 && dom <= 6 ? dom : null, unfinished: sp.unfinished === "1", high: sp.priority === "high" }}
+        initial={{ domain: domains.some((d) => d.number === dom) ? dom : null, unfinished: sp.unfinished === "1", high: sp.priority === "high" }}
       />
     </div>
   );

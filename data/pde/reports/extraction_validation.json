@@ -1,0 +1,136 @@
+{
+ "file": "professional-data-engineer.pdf",
+ "original_file_name": "professional-data-engineer (1).pdf",
+ "sha256": "f1d343d4f9a84ab45cbd4e9973f5e53c5070f1a396bee4b505d746904ac4e1c2",
+ "pages": 430,
+ "pdf_metadata": {
+  "creator": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+  "producer": "pdf-merger-js",
+  "creation_date": "D:20260923222939Z",
+  "mod_date": "D:20260923222939Z"
+ },
+ "publisher_stated": "CertyIQ (third-party; not affiliated with or endorsed by Google)",
+ "declared_count": 469,
+ "extracted": 469,
+ "missing_question_numbers": [],
+ "duplicate_question_numbers": [],
+ "out_of_order_after": [],
+ "option_count_distribution": {
+  "1": 1,
+  "4": 443,
+  "5": 20,
+  "6": 5
+ },
+ "multi_select": 30,
+ "with_images": 11,
+ "exhibits": 17,
+ "exhibits_by_region": {
+  "stem": 9,
+  "option": 6,
+  "explanation": 2
+ },
+ "exhibit_questions": [
+  {
+   "qnum": 9,
+   "regions": [
+    "stem",
+    "explanation"
+   ]
+  },
+  {
+   "qnum": 28,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 44,
+   "regions": [
+    "option:A",
+    "option:B"
+   ]
+  },
+  {
+   "qnum": 53,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 63,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 187,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 207,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 208,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 213,
+   "regions": [
+    "stem"
+   ]
+  },
+  {
+   "qnum": 243,
+   "regions": [
+    "option:A",
+    "option:B",
+    "option:C",
+    "option:D",
+    "explanation"
+   ]
+  },
+  {
+   "qnum": 248,
+   "regions": [
+    "stem"
+   ]
+  }
+ ],
+ "explanations": 469,
+ "issues": {
+  "answer_not_in_options": [
+   88
+  ],
+  "choose_count_mismatch": [
+   231
+  ],
+  "explanation_image_only": [
+   243
+  ],
+  "missing_options": [
+   88
+  ],
+  "non_sequential_option_labels": [
+   224
+  ]
+ },
+ "extraction_method": "PyMuPDF text layer (no OCR), blocks sorted by position",
+ "gates": {
+  "declared_count_is_469": true,
+  "extracted_count_is_469": true,
+  "no_missing_numbers": true,
+  "no_duplicate_numbers": true,
+  "sequential_order": true,
+  "exhibits_is_17": true,
+  "every_question_has_stem": true,
+  "every_question_has_printed_answer": true
+ },
+ "passed": true
+}

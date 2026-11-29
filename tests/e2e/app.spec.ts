@@ -605,15 +605,15 @@ test.describe("certification home, versions and administration", () => {
     await signIn(page, newEmail("home"));
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByTestId("cert-card-pmle")).toContainText("2026");
-    await expect(page.getByTestId("cert-card-pde")).toHaveCount(0);
-    await expect(page.getByTestId("no-other-certs")).toBeVisible();
+    await expect(page.getByTestId("cert-card-pde")).toContainText("469 questions");
+    await expect(page.getByTestId("no-other-certs")).toHaveCount(0);
     await expect(page.getByTestId("add-certification")).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Add certification/i })).toHaveCount(0);
     for (const [legacy, now] of [["/questions", `${C}/questions`], ["/pdf", `${C}/questions`], ["/theory", `${C}/theory`], ["/mock", `${C}/mock`]]) {
       await go(page, legacy);
       await expect(page, legacy).toHaveURL(new RegExp(`${now.replace(/\//g, "\\/")}$`));
     }
-    for (const hidden of ["/c/pde", `${C}/data`, "/certifications/new"]) expect((await go(page, hidden))?.status(), hidden).toBe(404);
+    for (const hidden of [`${C}/data`, "/c/pde/data", "/certifications/new"]) expect((await go(page, hidden))?.status(), hidden).toBe(404);
   });
 
   test("Data Settings, Add Certification and in-app ingestion are gone for administrators and learners", async ({ browser }) => {
@@ -621,8 +621,8 @@ test.describe("certification home, versions and administration", () => {
     const page = await admin.newPage();
     await signIn(page, ADMIN);
     await go(page, "/");
-    // No card for a certification without published content, no draft badges, no add/settings links.
-    await expect(page.getByTestId("cert-card-pde")).toHaveCount(0);
+    // Only published versions are shown: no draft badges, no add/settings links.
+    await expect(page.getByTestId("cert-card-pde")).toContainText("469 questions");
     await expect(page.getByTestId("cert-card-pmle")).toContainText("2026");
     await expect(page.getByTestId("cert-card-pmle")).not.toContainText(E2E_DRAFT_MARKER);
     for (const gone of [/Add certification/i, /Data settings/i]) await expect(page.locator("body"), String(gone)).not.toContainText(gone);
@@ -631,7 +631,7 @@ test.describe("certification home, versions and administration", () => {
     await expect(page.locator("aside nav")).not.toContainText(/Data Settings/i);
     await expect(page.locator("main")).toContainText("Exam guide effective June 1, 2026");
 
-    for (const gone of [`${C}/data`, "/certifications/new", "/c/pde", "/c/pde/data"]) expect((await go(page, gone))?.status(), gone).toBe(404);
+    for (const gone of [`${C}/data`, "/certifications/new", "/c/pde/data"]) expect((await go(page, gone))?.status(), gone).toBe(404);
     expect((await page.request.post("/api/ingest/upload", { data: { kind: "json" } })).status()).toBe(404);
 
     const learner = await browser.newContext();
@@ -681,5 +681,123 @@ test.describe("certification home, versions and administration", () => {
     await page.getByTestId("admin-code").fill(ACCESS_CODE);
     await page.getByTestId("admin-elevate").click();
     await expect(page.getByTestId("admin-elevated")).toBeVisible();
+  });
+});
+
+test.describe("Professional Data Engineer", () => {
+  // Sign-ins are rate-limited per client address; this group is a separate client so the suite stays under the limit.
+  test.use({ extraHTTPHeaders: { "x-forwarded-for": "198.51.100.20" } });
+  const P = "/c/pde";
+  const PDE_LEAK = /CertyIQ|question-assets\/pde|professional-data-engineer\.pdf/i;
+
+  test("learners get a separate PDE course: five weighted domains, unverified source keys, third-party explanations and exhibits", async ({ page }) => {
+    await signIn(page, newEmail("pde"));
+    await go(page, `${P}/blueprint`);
+    await expect(page.locator("main")).toContainText("Official Professional Data Engineer Certification Exam Guide");
+    for (const [n, w] of [[1, 22], [2, 25], [3, 20], [4, 15], [5, 18]]) await expect(page.getByTestId(`weight-${n}`)).toHaveText(`${w}%`);
+    for (const t of ["Designing data processing systems", "Ingesting and processing the data", "Storing the data", "Preparing and using data for analysis", "Maintaining and automating data workloads"]) await expect(page.locator("main")).toContainText(t);
+    await expect(page.locator("main")).not.toContainText("Architecting low-code AI solutions");
+
+    for (const p of [P, `${P}/questions`, `${P}/questions/Q-0009`, `${P}/practice`, `${P}/mock`, `${P}/theory`]) {
+      expect((await go(page, p))?.status(), p).toBe(200);
+      const html = await page.content();
+      expect(html, p).not.toMatch(LEAK);
+      expect(html, p).not.toMatch(PDE_LEAK);
+    }
+
+    await go(page, `${P}/questions/Q-0009`);
+    const imgs = page.getByTestId("question-card").locator("img");
+    await expect(imgs.first()).toHaveAttribute("src", /^\/api\/exhibit\?q=\d+&i=0$/);
+    expect(await imgs.first().evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+    await page.getByTestId("reveal-answer").click();
+    await expect(page.getByTestId("answer-key")).toContainText("Source-provided answer (unverified)");
+    const expl = page.getByTestId("source-explanation");
+    await expect(expl).toContainText("Source-provided explanation (third-party)");
+    await expect(expl.locator("img")).toHaveAttribute("src", /^\/api\/exhibit\?q=\d+&i=1$/);
+    await expect(expl.locator("a[href^='https://cloud.google.com/']").first()).toHaveAttribute("target", "_blank");
+    await expect(page.locator("main")).not.toContainText("Community discussion");
+    await page.getByTestId("metadata-panel").locator("summary").click();
+    await expect(page.getByTestId("question-sources")).toContainText(/Source( \d)? · Question 9/);
+    expect(await page.content()).not.toMatch(PDE_LEAK);
+
+    // A key the source's own explanation disputes is contested and never graded.
+    await go(page, `${P}/questions/Q-0418`);
+    await page.getByTestId("option-A").click();
+    await page.getByTestId("submit-answer").click();
+    await expect(page.getByTestId("feedback")).toBeVisible();
+    await expect(page.getByTestId("outcome-ungraded")).toBeVisible();
+    await expect(page.getByTestId("outcome-correct")).toHaveCount(0);
+    await expect(page.getByTestId("answer-claims")).toContainText(/Source explanation argues for \(Source\):\s*C/);
+    await expect(page.getByTestId("answer-claims")).toContainText(/Source answer key \(Source\):\s*A/);
+
+    // Multi-select inferred from the key gets a neutral instruction; a printed "(Choose two.)" keeps its count.
+    for (const code of ["Q-0366", "Q-0320"]) {
+      await go(page, `${P}/questions/${code}`);
+      const card = page.getByTestId("question-card");
+      await expect(card).toContainText("Select the correct answer(s)");
+      await expect(card).not.toContainText(/Choose \d|Select \d options/);
+    }
+    await go(page, `${P}/questions/Q-0231`);
+    await expect(page.getByTestId("question-card")).toContainText("(Choose two.)");
+    await expect(page.getByTestId("question-card")).toContainText("Choose 2");
+
+    // Both conflicting copies of Q340 are listed as separate claims.
+    await go(page, `${P}/questions/Q-0340`);
+    await page.getByTestId("option-A").click();
+    await page.getByTestId("submit-answer").click();
+    await expect(page.getByTestId("outcome-ungraded")).toBeVisible();
+    await expect(page.getByTestId("answer-claims").getByText(/Same question elsewhere in the source/)).toHaveCount(2);
+
+    // PMLE still shows its community discussion and its verified key.
+    await go(page, `${C}/questions/Q-0001`);
+    await page.getByTestId("reveal-answer").click();
+    await expect(page.getByTestId("answer-key")).toContainText("Correct answer");
+    await expect(page.locator("main")).toContainText("Community discussion");
+  });
+
+  test("PDE progress, sessions and analytics stay separate from PMLE", async ({ page }) => {
+    await signIn(page, newEmail("pde-iso"));
+    const code = await firstCode(page, `${P}/questions`);
+    await go(page, `${P}/questions/${code}`);
+    await page.getByTestId("option-A").click();
+    await page.getByTestId("submit-answer").click();
+    await expect(page.getByTestId("feedback")).toBeVisible();
+    await page.getByTestId("toggle-flag").click();
+    await allSaved(page);
+
+    await go(page, "/");
+    await expect(page.getByTestId("cert-card-pde").getByTestId("cert-progress")).toContainText("1 of 469 questions attempted");
+    await expect(page.getByTestId("cert-card-pmle").getByTestId("cert-progress")).toContainText("0 of 339 questions attempted");
+    await go(page, `${C}/flagged`);
+    await expect(page.getByTestId("question-row")).toHaveCount(0);
+    await go(page, `${P}/flagged`);
+    await expect(page.getByTestId("question-row")).toHaveCount(1);
+
+    await go(page, `${P}/practice`);
+    await page.getByTestId("start-practice").click();
+    await page.waitForURL(new RegExp(`${P}/practice/[^/]+$`));
+    await go(page, `${P}/practice`);
+    await expect(page.getByTestId("resume-session")).toHaveCount(1);
+    await go(page, `${C}/practice`);
+    await expect(page.getByTestId("resume-session")).toHaveCount(0);
+    await go(page, `${P}/analytics`);
+    await expect(page.getByTestId("unverified-key-note")).toBeVisible();
+  });
+
+  test("administrators see PDE provenance and the PDE coverage page", async ({ page, request }) => {
+    await signIn(page, ADMIN);
+    await go(page, `${P}/questions/Q-0009`);
+    await page.getByTestId("metadata-panel").locator("summary").click();
+    await expect(page.getByTestId("question-sources")).toContainText("CertyIQ PDE Question Bank PDF (Third-Party) · Question 9");
+    await expect(page.getByTestId("source-pdf-link")).toHaveAttribute("href", /^\/api\/pdf\?v=ver_pde_2026&s=pdf#page=\d+$/);
+    const cookies = { headers: { cookie: (await page.context().cookies()).map((c) => `${c.name}=${c.value}`).join("; ") } };
+    const pdf = await request.get("/api/pdf?v=ver_pde_2026&s=pdf", cookies);
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()["content-type"]).toBe("application/pdf");
+
+    await go(page, `${P}/data-quality`);
+    await expect(page.getByTestId("distribution-alignment")).toContainText("469");
+    await go(page, `${C}/data-quality`);
+    await expect(page.getByTestId("distribution-alignment")).toContainText("339");
   });
 });

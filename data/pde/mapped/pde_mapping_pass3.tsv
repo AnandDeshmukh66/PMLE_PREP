@@ -1,0 +1,214 @@
+# PDE mapping Pass 3: targeted full re-read (question, all options, explanation) of every question selected by
+# scripts/pde/finalize_mappings.py --targets. Columns: qnum | confirm, change or unresolved | new objective.consideration
+# (for change; `obj.k+sec,sec` also replaces the secondary objectives) | confidence after review (blank keeps Pass 2) | note
+4|confirm|||The cache is a setting of the BI tool connected to BigQuery (Data Studio, now Looker Studio), so the skill is connecting tools rather than BI Engine.
+8|confirm|||Query-time deduplication of at-least-once streaming inserts is data cleansing; the warehouse query is secondary.
+9|confirm|||Wildcard-table naming belongs to the sharded-table data model; the error-message framing is secondary troubleshooting.
+15|confirm|||Data availability after streaming inserts is a consistency versus availability trade-off.
+17|confirm||high|The decision is how to migrate a Hadoop cluster: reuse jobs, managed cluster, data kept outside the cluster.
+19|confirm|||Persistent Disk versus Cloud Storage cost is the deciding factor; the migration is context.
+20|confirm|||Explaining duplicate push deliveries is troubleshooting; Pass 1 matched incidental scheduling terms.
+21|confirm|||Deduplicating retransmissions with unique identifiers is cleansing at ingestion.
+22|confirm||low|Datalab is retired; the remaining skill is a cloud notebook for ML data preparation, a weak fit to the current guide.
+24|confirm|||Casting strings to TIMESTAMP in a CREATE TABLE AS SELECT is transformation logic, not a migration.
+25|confirm|||Stackdriver is Cloud Logging; a filtered log sink to Pub/Sub is observability.
+28|confirm|||Reading only required fields with BigQueryIO fromQuery is efficient data acquisition in the pipeline.
+30|confirm|||Copying operational MySQL data to a BigQuery sink for analytics defines the pipeline's source and sink.
+33|confirm|||Running a fixed dataset through the pipeline isolates where messages are lost: troubleshooting.
+34|confirm|||Open-format (Avro) data in Cloud Storage shared by BigQuery and Hadoop is the data-lake pattern; portability is secondary.
+36|confirm|||A view exposing only needed columns prepares data for a visualization tool and cuts query cost.
+37|confirm|||Stamping event time at the device enables event-time analysis of late or reordered messages.
+39|confirm|||BigQuery plus a BI report with a computed metric meets the freshness and load-time requirements.
+40|confirm|||Dataset-level access per region secures the report's underlying data.
+5|confirm|||Routing malformed CSV rows to a dead-letter table during a Dataflow load is cleansing in the pipeline; Stackdriver appears only in a distractor.
+10|confirm|||Least privilege through role-based table access and API restrictions is IAM; Stackdriver appears only in a distractor.
+13|confirm|||A database choice for a scaling transactional workload; Cloud Datastore is now Firestore in Datastore mode.
+16|confirm|||Reviewing Data Access audit logs (Stackdriver, now Cloud Logging) is observability of who uses the data.
+18|confirm|||Choosing supervised, unsupervised or clustering approaches is ML problem framing; Pass 1 matched "transaction" towards ACID.
+23|confirm|||A service-selection question for real-time ingestion and processing; Pass 1 leaned on the storage terms.
+35|confirm|||Case study context does not change the tested skill: choosing ingestion, processing and storage services.
+38|confirm|||Case study context does not change the tested skill: the Dataflow maximum-workers setting for autoscaling.
+41|confirm|||Case study context does not change the tested skill: a Bigtable row key for the dominant query.
+42|confirm|||Spark versus MapReduce for faster batch processing at no extra cost is a processing-service choice.
+43|confirm|||A view adding a derived FullName field precalculates a field for consumers without changing the table.
+44|confirm|||Composite-index design for multi-valued properties follows the query access pattern; Cloud Datastore is now Firestore in Datastore mode.
+45|confirm|||Running a daily batch job on a schedule; App Engine Cron is today's Cloud Scheduler.
+46|confirm|||A federated (external) table over frequently updated files in Cloud Storage is the lake access pattern.
+47|confirm|||A storage-service choice; the source's key (BigQuery for transactional data) is questionable but the mapping is unaffected.
+49|confirm|||Parallel, batched transfer of many small files is data acquisition over a constrained link.
+53|confirm|||Reading the query plan to diagnose skew is query troubleshooting; the legacy SQL table syntax does not change that.
+54|confirm|||Collecting globally distributed events in one place in real time is a service choice (Pub/Sub push to a database).
+55|confirm|||Connecting an ODBC application to a standard SQL view with a service account is connecting tools to BigQuery.
+56|confirm|||Querying date-sharded tables is part of the warehouse model; legacy SQL TABLE_DATE_RANGE is outdated but still the tested idea.
+58|confirm|||Ordering ETL jobs so calibration runs first is transformation and orchestration logic.
+59|confirm|||A single database for transactions and BI: storage-service choice.
+65|confirm|||Finding and replacing nulls with a Dataprep job is data preparation; the ML model is the consumer, so 4.2 stays secondary.
+67|confirm|||The deciding requirement is very fast filtering on several TB, which selects Bigtable; the Video Intelligence API supplies labels.
+68|confirm|||Choosing Dataflow with autoscaling over Dataproc for a variable-volume Pub/Sub to BigQuery pipeline is a service choice; system-lag monitoring is secondary.
+69|change|2.2.5||Ingesting YouTube channel reports is not a migration; the BigQuery Data Transfer Service is used to integrate a new SaaS data source.
+70|confirm|||Converting to compressed Avro for parallel loads and SQL access is a data-acquisition format decision.
+71|confirm|||A pre-trained Natural Language API instead of a custom model is an ML approach decision.
+72|confirm|||Cloud Storage with permanent external tables queried by several engines is lake management.
+74|confirm|||Bigtable for frequently updated time series with Hadoop access is a storage-service choice.
+78|confirm|||Choosing Pig for checkpointed, splitting ETL on Hadoop is a processing-tool choice; the skill is dated, so confidence stays low.
+79|confirm|||The bottleneck is the on-premises to Google Cloud link, which is a networking fundamental of the pipeline.
+80|confirm|||Case study context does not change the tested skill: BigQuery for aggregations plus Bigtable for millisecond range scans.
+81|confirm|||Case study context does not change the tested skill: a filterable, generalised report design.
+82|confirm|||Case study context does not change the tested skill: a partitioned table instead of shards to cut daily query cost.
+83|confirm|||Same question as Q35 (case study): choosing ingestion, processing and storage services.
+84|confirm|||Verifying migrated ETL output by hashing sorted rows is migration validation, which 1.4 names explicitly.
+85|confirm|||Slot contention resolved with capacity-based pricing and priorities; flat-rate pricing is now BigQuery editions.
+86|confirm|||Mirroring on-premises Kafka topics to a cloud cluster integrates an existing source into Google Cloud.
+87|change|5.1.2+3.1||The question is sizing Dataproc cluster resources (SSD and larger disks on preemptible workers) for a shuffle-heavy job under a cost limit, which is resource provisioning for the workload rather than storage-service selection.
+90|confirm|||The monitoring agent (Stackdriver, now Cloud Monitoring) with the MySQL plugin is observability.
+93|confirm|||Isolating analytical and serving traffic with a replicated Bigtable cluster and app profiles follows the workload's access patterns.
+96|confirm|||Raw posts in Cloud Storage and extracted results in BigQuery: storage-service choice by cost and use.
+97|confirm|||No-code error detection and transformation with Dataprep is data preparation and cleaning.
+98|confirm|||Outbound gsutil rsync for the initial and daily uploads is migration tooling within the no-inbound-access constraint.
+100|confirm|||Streaming growing sensor data into BigQuery within a minute is data acquisition (streaming versus batch load).
+102|confirm|||Streaming movements with a balance view keeps the dashboard accurate and fast: preparing data for visualization.
+104|confirm|||Running an exported Dataprep (Dataflow) template after a load job of variable duration requires orchestration with Composer.
+106|confirm|||Preemptible workers with graceful decommissioning add capacity cheaply without losing work: cost optimisation.
+108|confirm|||Scheduling and monitoring three dependent jobs with a Composer DAG; 5.2.1 names DAGs for Composer explicitly.
+110|confirm|||Discarding corrupt elements with a ParDo is cleansing inside the pipeline.
+111|confirm|||Re-creating tables partitioned by date so filtered queries prune partitions; access-pattern-driven table design.
+112|confirm|||Publishing directly to Pub/Sub to absorb unreliable links is an ingestion-service choice.
+113|confirm||low|Dialogflow for voice ordering is conversational AI, outside the data engineer guide except as a pre-built ML service.
+114|confirm|||Orchestrating a multi-cloud pipeline with Composer; 2.3 names Composer explicitly.
+120|confirm|||Cloud Monitoring (Stackdriver) alerts on backlog and output growth are pipeline observability.
+121|confirm|||Replacing a spiky on-premises Kafka cluster with Pub/Sub and Dataflow is an ingestion-service choice.
+122|confirm|||Managed exports to Nearline or Coldline and imports to a separate project give point-in-time recovery: preparing for corruption; Cloud Datastore is now Firestore in Datastore mode.
+124|confirm|||Multi-regional Cloud Storage read directly by several engines for maximum availability is the lake storage pattern.
+125|confirm|||Keeping a file copy for other clouds alongside BigQuery is portability.
+126|confirm|||AutoML Vision (now Vertex AI) for a quick image-recognition proof of concept is an ML approach decision.
+127|confirm|||Accelerator choice for custom TensorFlow ops is ML training rather than data engineering, so confidence stays medium.
+129|confirm|||Monthly tables with compressed exports allow restoring data after late-detected errors at low storage cost.
+134|confirm|||Choosing Pub/Sub, Cloud Storage and BigQuery for streaming, SQL and export consumers is a service-selection question.
+137|confirm|||More Dataflow workers and more Bigtable nodes give the write and read capacity needed: resources for a business-critical process.
+139|confirm|||A Pub/Sub topic with subscriptions decouples job generators from runners: service choice for the pipeline.
+141|confirm|||An aggregated sink into a separate audit project restricts log access and keeps logs for six months: compliance and audit.
+145|confirm|||Scheduled Dataprep recipes that analysts maintain through changing schemas: data preparation and cleaning.
+146|confirm|||Starting Hive on Dataproc from ORC files already copied to Cloud Storage is a Hadoop migration step; the source's answer pair is questionable but the mapping is unaffected.
+148|confirm|||A custom AutoML image model behind an API for real-time damage flags is an ML approach decision.
+149|confirm|||Table-level viewer access by team is IAM; the migration is context.
+150|confirm|||Keeping one job's intermediate data on local HDFS to fix lake processing performance on Dataproc.
+152|change|3.1.2+4.2|medium|The question asks which product stores 40 TB of multi-source, GeoJSON telemetry for both model training and a dashboard, so the decision is the storage service, with ML preparation secondary.
+155|confirm|||Offset seeking, publish/subscribe on hundreds of topics and per-key ordering select Kafka: messaging-service choice.
+158|confirm|||Dataproc initialization actions without internet access rely on private access to Cloud Storage: networking for the pipeline.
+159|confirm|||Managed, transactional SQL up to 6 TB selects Cloud SQL: storage-service choice.
+160|confirm|||A relational target for 20 TB of operational data; the source's key (Cloud SQL) reflects older size limits.
+169|confirm|||Partitioning by time and clustering by state, city and store for the dominant queries is warehouse data-model design.
+170|confirm|||A Pub/Sub snapshot before deployment and a seek afterwards recovers erroneously acknowledged messages.
+174|confirm||low|Prioritising chatbot intents is conversational-AI design, outside the data engineer guide.
+176|confirm|||Repeatable range checks that write corrected copies and keep the original data are data validation.
+177|confirm|||Replacing PySpark with serverless BigQuery SQL transformations is a processing-service choice.
+178|confirm|||Replacing a large side input with CoGroupByKey is a transformation-design choice for performance.
+181|confirm||low|Batching calls to an external service to limit backpressure is pipeline processing logic; the scenario is vague, so confidence stays low.
+184|confirm|||Staging and production tables for streamed data with a single master dataset is a warehouse loading design.
+186|confirm|||Daily Cloud Logging exports to BigQuery with views report usage per user and project: monitoring planned usage.
+188|confirm|||Spanner from a single region to multi-region as the business grows is a storage-service choice.
+192|confirm||low|A Dialogflow chatbot is conversational AI, outside the data engineer guide.
+194|confirm|||Pub/Sub push to Cloud Functions as a secure trigger queue is an ingestion and processing service choice.
+195|confirm|||BigQuery with destination tables for large result sets maps reporting requirements onto the warehouse.
+199|confirm|||BI Engine with materialized views for a high-concurrency dashboard is a BigQuery BI feature; Data Studio is now Looker Studio.
+200|confirm|||Access-controlled, encrypted PII with service accounts and groups is framed around compliance with data protection standards; the source's key is debatable but the mapping is unaffected.
+203|confirm|||Accelerator choice for training is ML infrastructure rather than data engineering, so confidence stays medium.
+204|confirm|||Sanitising multi-vendor streaming data with Dataflow before BigQuery ML and Vertex AI serving is cleansing in the pipeline.
+205|confirm|||Cloud Build running Terraform to provision and deploy the processing infrastructure is CI/CD for data workloads.
+206|confirm|||Programmatic outlier detection in a near-real-time Dataflow pipeline before AI models is processing logic.
+213|confirm|||Clustering on the dashboard's filter columns is table design for the access pattern; the dashboard is the consumer.
+217|confirm|||Policy tags and Fine-Grained Reader for column security are analytical data protection; Data Catalog naming is outdated (now Dataplex).
+220|confirm|||Datastream over Interconnect replicates an on-premises source privately during a warehouse migration; 1.4 names Datastream and networking.
+222|confirm|||Low-code exploration, cleansing and validation with Dataprep is data preparation.
+225|confirm|||Moving Parquet data and Spark jobs to BigQuery and Dataproc Serverless with minimal ETL change is a migration plan.
+228|confirm|||Reprocessing two days of messages with a snapshot and seek is recovery from bad processing.
+234|confirm|||BigQuery for 10 PB of history and Cloud SQL for the 10 GB serving state is a storage-service choice by access pattern and cost.
+248|confirm|||A filtered view with UNNEST prepares nested inventory data for regular reporting at low cost.
+254|confirm|||A Reshuffle breaks fusion so the autoscaler can use the worker capacity the pipeline needs.
+258|confirm|||Data Fusion moving files into a bucket with customer-managed keys: the deciding requirement is the encryption key.
+259|confirm|||Dataprep for graphical cleaning with Connected Sheets for analysis: data preparation.
+263|confirm|||Breaking fusion and reading execution details to locate a bottleneck is troubleshooting.
+269|confirm|||Cataloguing BigQuery, Pub/Sub and custom assets for discovery; Data Catalog is now Dataplex Universal Catalog.
+272|confirm|||Public tag-template visibility for discovery with restricted data access is cataloguing and discovery; Data Catalog is now Dataplex Universal Catalog.
+273|confirm|||Tag-triggered Cloud Build deployment of DAGs to development and then production is CI/CD.
+275|confirm|||External BigQuery tables over Hive-partitioned ORC files in Cloud Storage let analysts explore the lake in place.
+279|confirm|||A read-only shared dataset plus per-analyst datasets is dataset architecture for governance.
+281|confirm|||Bigtable garbage collection is asynchronous, so a timestamp filter enforces the 30-day lifecycle in queries.
+288|confirm|||Dataplex for decentralised discovery, lineage and quality is the platform service named in 3.4.
+289|confirm|||No-code normalisation with Data Fusion Wrangler on a schedule is data preparation and cleaning.
+292|confirm|||Datastream replication of two Cloud SQL databases into BigQuery integrates new sources without loading the operational systems.
+294|confirm|||Topic message retention lets new subscribers read the last 30 days: configuring Pub/Sub as the acquisition layer.
+297|confirm|||BigLake tables with policy-tag column security over the migrated lake serve Spark and SQL users; Data Catalog naming is outdated (now Dataplex).
+300|confirm|||Cloud SQL for PostgreSQL keeps the same engine for transactions and analytics at the lowest cost: storage-service choice.
+302|confirm|||A partitioned metrics table keyed to a small, frequently updated sensors table is warehouse data-model design.
+317|confirm|||Storage Transfer Service centralises files into Cloud Storage; the source's key is debatable (Q258 keys Data Fusion for the same need).
+322|confirm|||Batch migration of a proprietary warehouse through exported files loaded from Cloud Storage.
+328|confirm|||Loading compressed JSON through an external table and INSERT ... SELECT is a load technique; contested because Q438 keys the transfer service.
+335|confirm|||A no-code daily load with the transfer service followed by a transformation job is data acquisition.
+343|confirm|||Extracting structured labels from images into BigQuery prepares unstructured data for analysis.
+352|confirm|||BigQuery export formats and limits are data movement out of the warehouse.
+353|confirm|||What BigQuery bills for underpins cost minimisation; Pass 1 matched incidental loading terms.
+354|confirm|||The limits of basic (primitive) roles are IAM.
+356|confirm|||Supported load sources; the premise is dated because Cloud SQL data can now reach BigQuery through federated queries and Datastream.
+357|confirm|||Legacy versus standard SQL syntax is a dated query-language detail, a weak fit to the current guide.
+359|confirm|||Selecting fewer columns is the basic fix for queries that process too much data.
+360|confirm|||Column-restricted access through an authorized view protects analytical data.
+362|confirm|||Valid ways of populating partitioned tables are part of the warehouse data model.
+363|confirm|||Loading nested and repeated data through the console is data import.
+366|confirm|||Neural-network training adjusts weights and biases: ML fundamentals.
+367|confirm||low|Custom scale tiers of Cloud ML Engine (now Vertex AI) are retired product details.
+368|confirm||low|Libraries supported by Cloud ML Engine (now Vertex AI) are retired product details.
+369|confirm||low|A TensorFlow feature-column API detail rather than a data engineering skill.
+370|confirm|||Wide and deep models (memorisation versus generalisation) are ML fundamentals.
+371|confirm||low|The ml-engine CLI is retired (now Vertex AI).
+372|confirm|||Choosing a regressor for numeric prediction is ML problem framing.
+373|confirm|||Deep networks for learned image features are ML fundamentals.
+374|confirm|||Online versus batch prediction is model serving.
+375|confirm|||Sparse vector representation of categorical data is feature engineering.
+376|confirm|||Embedding columns for categorical relationships are feature engineering.
+377|confirm|||Distinguishing continuous from categorical features is feature preparation; Pass 1 matched "country" towards data residency.
+378|confirm|||Recognising hyperparameters is ML fundamentals.
+380|confirm|||BigQuery as a batch and streaming sink defines pipeline sinks.
+382|confirm|||Permission errors when running a pipeline locally come from the local credentials: troubleshooting.
+385|confirm||low|DirectPipelineRunner is a retired Dataflow SDK class (now DirectRunner in Apache Beam).
+386|confirm||low|A historical fact about the Dataflow SDK becoming Apache Beam.
+387|confirm|||The Bigtable connector for Dataflow integrates a store into the pipeline.
+388|confirm|||Dataflow handles batch and streaming: processing-service capability.
+389|confirm|||ParDo for element-wise extraction is transformation logic.
+391|confirm|||Beam pipelines run on other runners: portability of processing code.
+392|confirm|||Transforms as the processing step of a pipeline: transformation logic.
+393|confirm|||The worker service account needs roles/dataflow.worker: IAM.
+394|confirm||low|A loosely worded statement about Dataflow pipeline properties.
+396|confirm|||Job types Dataproc supports (Hive, Pig, Spark): processing-service capability.
+397|confirm|||Minimum permissions for the Dataproc service account: IAM.
+398|confirm|||The Dataproc Worker role for cluster VMs: IAM.
+399|confirm||low|Required parameters of a Dataproc API call are a product detail.
+400|confirm|||BigQuery as the serverless alternative to Hadoop with Hive: processing-service choice.
+402|confirm||low|SOCKS proxy access to cluster web interfaces is a networking detail.
+403|confirm||low|Dataproc runs Hadoop and Spark: a product definition.
+404|confirm|||Dataproc Viewer permissions: IAM.
+405|confirm||low|The format of cluster properties is a product detail.
+406|confirm|||Scaling a Dataproc cluster by adding or removing workers provides the resources a job needs.
+407|confirm||low|Per-minute (now per-second) Dataproc billing is a dated pricing detail.
+408|confirm||low|Where Dataproc web interfaces run is a product detail.
+409|confirm||low|Ways to customise cluster software are a product detail.
+410|confirm||low|SSH tunnelling to cluster web interfaces is a networking detail.
+411|confirm||low|Bigtable request routing through front-end servers is an architecture detail.
+413|confirm|||Which statement about Bigtable IAM is false: IAM; contested because the key relies on outdated table-level IAM behaviour.
+414|confirm|||Same-zone placement of clients and Bigtable for latency follows the access pattern.
+416|confirm|||No data is lost when a Bigtable node fails because data lives in Colossus: fault tolerance.
+421|confirm|||Bigtable is a NoSQL database: storage-service characteristics.
+422|confirm|||Bigtable suits at least about 1 TB of data: storage-service fit.
+423|confirm|||Performance-test practice for Bigtable is access-pattern planning.
+425|confirm|||The row key is Bigtable's only index: access-pattern design.
+426|confirm||low|The HBase shell for Bigtable administration is a tooling detail.
+427|confirm|||Changing SSD to HDD needs a new instance: storage cost and performance.
+428|confirm|||Same question as Q322: batch migration through exported files.
+431|confirm|||Row-level access policies by country restrict analytical data with the least effort.
+436|confirm|||Few-shot prompting with ML.GENERATE_TEXT is generative AI over BigQuery data.
+438|confirm|||A low-cost daily load of compressed JSON from Cloud Storage; contested because Q328 keys the external-table approach.
+446|confirm|||Table clones for low-cost experimentation map a team's requirement onto the warehouse.
+460|confirm|||The next step after data processing in the ML lifecycle; contested because Q245 keys a different step.
+463|confirm|||Low-code exploration and cleansing with Dataprep is data preparation.
+467|confirm|||Same question as Q220: Datastream over Interconnect for private replication during a migration.
+468|confirm|||Same question as Q335: a no-code daily load and transformation.

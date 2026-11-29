@@ -1,0 +1,568 @@
+{
+ "title": "Professional Data Engineer Certification exam guide",
+ "guide_title": "Official Professional Data Engineer Certification Exam Guide",
+ "file": "pde_exam_guide.pdf",
+ "original_file_name": "professional_data_engineer_exam_guide_english.pdf",
+ "sha256": "4332edc16a03eb1f9258926e77f38eef6ef15097822e5f56153fa04dec5d064b",
+ "pages": 5,
+ "pdf_metadata_title": "v4.2 Professional Data Engineer Exam Guide | English",
+ "pdf_creation_date": null,
+ "effective_date": null,
+ "date_note": "The guide document states no publication or effective date and its PDF metadata carries no creation date. The internal version label '2026' is an organisational label only.",
+ "intro": "A Professional Data Engineer empowers data-driven decisions by collecting, transforming, storing, and delivering data for diverse applications. A Professional Data Engineer designs and builds robust data infrastructure, optimizing for performance and security. This individual evaluates and selects solutions to meet business and regulatory needs, and administers data platforms effectively. A Professional Data Engineer leverages the latest technologies for data processing, cleaning, enrichment, and query generation and translation. A Professional Data Engineer understands the intricacies of data storage and processing, and is adept at designing, building, deploying, monitoring, maintaining, optimizing, and securing complex workloads.",
+ "weights_sum_percent": 100,
+ "weights_note": "Official weights are approximate (~) and sum to 100%. They are stored exactly as published.",
+ "domains": [
+  {
+   "number": 1,
+   "title": "Designing data processing systems",
+   "weight_percent": 22,
+   "page": 1,
+   "objectives": [
+    {
+     "code": "1.1",
+     "title": "Designing for security and compliance.",
+     "page": 1,
+     "considerations": [
+      "Identity and Access Management (e.g., Cloud IAM and organization policies)",
+      "Data security (encryption and key management)",
+      "Privacy (e.g., strategies to handle personally identifiable information)",
+      "Regional considerations (data sovereignty) for data access and storage",
+      "Legal and regulatory compliance",
+      "Designing the project, dataset, and table architecture to ensure proper data governance",
+      "Multi-environment use cases (development vs. production)"
+     ],
+     "structured": [
+      {
+       "text": "Identity and Access Management (e.g., Cloud IAM and organization policies)",
+       "children": []
+      },
+      {
+       "text": "Data security (encryption and key management)",
+       "children": []
+      },
+      {
+       "text": "Privacy (e.g., strategies to handle personally identifiable information)",
+       "children": []
+      },
+      {
+       "text": "Regional considerations (data sovereignty) for data access and storage",
+       "children": []
+      },
+      {
+       "text": "Legal and regulatory compliance",
+       "children": []
+      },
+      {
+       "text": "Designing the project, dataset, and table architecture to ensure proper data governance",
+       "children": []
+      },
+      {
+       "text": "Multi-environment use cases (development vs. production)",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "1.2",
+     "title": "Designing for reliability and fidelity.",
+     "page": 1,
+     "considerations": [
+      "Preparing and cleaning data (e.g., Dataform, Dataflow, and Cloud Data Fusion, prompting LLMs for query generation)",
+      "Monitoring and orchestration of data pipelines",
+      "Disaster recovery and fault tolerance",
+      "Making decisions related to ACID (atomicity, consistency, isolation, and durability) compliance and availability",
+      "Data validation"
+     ],
+     "structured": [
+      {
+       "text": "Preparing and cleaning data (e.g., Dataform, Dataflow, and Cloud Data Fusion, prompting LLMs for query generation)",
+       "children": []
+      },
+      {
+       "text": "Monitoring and orchestration of data pipelines",
+       "children": []
+      },
+      {
+       "text": "Disaster recovery and fault tolerance",
+       "children": []
+      },
+      {
+       "text": "Making decisions related to ACID (atomicity, consistency, isolation, and durability) compliance and availability",
+       "children": []
+      },
+      {
+       "text": "Data validation",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "1.3",
+     "title": "Designing for flexibility and portability.",
+     "page": 1,
+     "considerations": [
+      "Mapping current and future business requirements to the architecture",
+      "Designing for data and application portability (e.g., multi-cloud and data residency requirements)",
+      "Data staging, cataloging, profiling, and discovery (data governance)"
+     ],
+     "structured": [
+      {
+       "text": "Mapping current and future business requirements to the architecture",
+       "children": []
+      },
+      {
+       "text": "Designing for data and application portability (e.g., multi-cloud and data residency requirements)",
+       "children": []
+      },
+      {
+       "text": "Data staging, cataloging, profiling, and discovery (data governance)",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "1.4",
+     "title": "Designing data migrations.",
+     "page": 2,
+     "considerations": [
+      "Analyzing current stakeholder needs, users, processes, and technologies, and creating a plan to get to desired state",
+      "Planning migration and validation to Google Cloud (e.g., BigQuery Data Transfer Service, Database Migration Service, Transfer Appliance, Google Cloud networking, Datastream)"
+     ],
+     "structured": [
+      {
+       "text": "Analyzing current stakeholder needs, users, processes, and technologies, and creating a plan to get to desired state",
+       "children": []
+      },
+      {
+       "text": "Planning migration and validation to Google Cloud (e.g., BigQuery Data Transfer Service, Database Migration Service, Transfer Appliance, Google Cloud networking, Datastream)",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Ingesting and processing the data",
+   "weight_percent": 25,
+   "page": 2,
+   "objectives": [
+    {
+     "code": "2.1",
+     "title": "Planning the data pipelines.",
+     "page": 2,
+     "considerations": [
+      "Defining data sources and sinks",
+      "Defining data transformation and orchestration logic",
+      "Networking fundamentals",
+      "Data encryption"
+     ],
+     "structured": [
+      {
+       "text": "Defining data sources and sinks",
+       "children": []
+      },
+      {
+       "text": "Defining data transformation and orchestration logic",
+       "children": []
+      },
+      {
+       "text": "Networking fundamentals",
+       "children": []
+      },
+      {
+       "text": "Data encryption",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "2.2",
+     "title": "Building the pipelines.",
+     "page": 2,
+     "considerations": [
+      "Data cleansing",
+      "Identifying the services (e.g., Dataflow, Apache Beam, Dataproc, Cloud Data Fusion, BigQuery, Pub/Sub, Apache Spark, Hadoop ecosystem, and Apache Kafka)",
+      "Transformations: Batch; Streaming (e.g., windowing, late arriving data); Processing logic; AI data enrichment",
+      "Data acquisition and import",
+      "Integrating with new data sources"
+     ],
+     "structured": [
+      {
+       "text": "Data cleansing",
+       "children": []
+      },
+      {
+       "text": "Identifying the services (e.g., Dataflow, Apache Beam, Dataproc, Cloud Data Fusion, BigQuery, Pub/Sub, Apache Spark, Hadoop ecosystem, and Apache Kafka)",
+       "children": []
+      },
+      {
+       "text": "Transformations",
+       "children": [
+        "Batch",
+        "Streaming (e.g., windowing, late arriving data)",
+        "Processing logic",
+        "AI data enrichment"
+       ]
+      },
+      {
+       "text": "Data acquisition and import",
+       "children": []
+      },
+      {
+       "text": "Integrating with new data sources",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "2.3",
+     "title": "Deploying and operationalizing the pipelines.",
+     "page": 2,
+     "considerations": [
+      "Job automation and orchestration (e.g., Cloud Composer and Workflows)",
+      "CI/CD (Continuous Integration and Continuous Deployment)"
+     ],
+     "structured": [
+      {
+       "text": "Job automation and orchestration (e.g., Cloud Composer and Workflows)",
+       "children": []
+      },
+      {
+       "text": "CI/CD (Continuous Integration and Continuous Deployment)",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "title": "Storing the data",
+   "weight_percent": 20,
+   "page": 3,
+   "objectives": [
+    {
+     "code": "3.1",
+     "title": "Selecting storage systems.",
+     "page": 3,
+     "considerations": [
+      "Analyzing data access patterns",
+      "Choosing managed services (e.g., BigQuery, BigLake, AlloyDB, Bigtable, Spanner, Cloud SQL, Cloud Storage, Firestore, Memorystore)",
+      "Planning for storage costs and performance",
+      "Lifecycle management of data"
+     ],
+     "structured": [
+      {
+       "text": "Analyzing data access patterns",
+       "children": []
+      },
+      {
+       "text": "Choosing managed services (e.g., BigQuery, BigLake, AlloyDB, Bigtable, Spanner, Cloud SQL, Cloud Storage, Firestore, Memorystore)",
+       "children": []
+      },
+      {
+       "text": "Planning for storage costs and performance",
+       "children": []
+      },
+      {
+       "text": "Lifecycle management of data",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "3.2",
+     "title": "Planning for using a data warehouse.",
+     "page": 3,
+     "considerations": [
+      "Designing the data model",
+      "Deciding the degree of data normalization",
+      "Mapping business requirements",
+      "Defining architecture to support data access patterns"
+     ],
+     "structured": [
+      {
+       "text": "Designing the data model",
+       "children": []
+      },
+      {
+       "text": "Deciding the degree of data normalization",
+       "children": []
+      },
+      {
+       "text": "Mapping business requirements",
+       "children": []
+      },
+      {
+       "text": "Defining architecture to support data access patterns",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "3.3",
+     "title": "Using a data lake.",
+     "page": 3,
+     "considerations": [
+      "Managing the lake (configuring data discovery, access, and cost controls)",
+      "Processing data",
+      "Monitoring the data lake"
+     ],
+     "structured": [
+      {
+       "text": "Managing the lake (configuring data discovery, access, and cost controls)",
+       "children": []
+      },
+      {
+       "text": "Processing data",
+       "children": []
+      },
+      {
+       "text": "Monitoring the data lake",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "3.4",
+     "title": "Designing for a data platform.",
+     "page": 3,
+     "considerations": [
+      "Building a data platform based on requirements by using Google Cloud tools (e.g., Dataplex, Dataplex Catalog, BigQuery, Cloud Storage)",
+      "Building a federated governance model for distributed data systems"
+     ],
+     "structured": [
+      {
+       "text": "Building a data platform based on requirements by using Google Cloud tools (e.g., Dataplex, Dataplex Catalog, BigQuery, Cloud Storage)",
+       "children": []
+      },
+      {
+       "text": "Building a federated governance model for distributed data systems",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Preparing and using data for analysis",
+   "weight_percent": 15,
+   "page": 3,
+   "objectives": [
+    {
+     "code": "4.1",
+     "title": "Preparing data for visualization.",
+     "page": 3,
+     "considerations": [
+      "Connecting to tools",
+      "Precalculating fields",
+      "BigQuery features for business intelligence (e.g., BI Engine, materialized views)",
+      "Troubleshooting poor performing queries",
+      "Security, data masking, Identity and Access Management (IAM), and Cloud Data Loss Prevention (Cloud DLP)"
+     ],
+     "structured": [
+      {
+       "text": "Connecting to tools",
+       "children": []
+      },
+      {
+       "text": "Precalculating fields",
+       "children": []
+      },
+      {
+       "text": "BigQuery features for business intelligence (e.g., BI Engine, materialized views)",
+       "children": []
+      },
+      {
+       "text": "Troubleshooting poor performing queries",
+       "children": []
+      },
+      {
+       "text": "Security, data masking, Identity and Access Management (IAM), and Cloud Data Loss Prevention (Cloud DLP)",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "4.2",
+     "title": "Preparing data for AI and ML.",
+     "page": 4,
+     "considerations": [
+      "Preparing data for feature engineering, training and serving machine learning models (e.g., BigQueryML)",
+      "Preparing unstructured data for embeddings and retrieval-augmented generation (RAG)"
+     ],
+     "structured": [
+      {
+       "text": "Preparing data for feature engineering, training and serving machine learning models (e.g., BigQueryML)",
+       "children": []
+      },
+      {
+       "text": "Preparing unstructured data for embeddings and retrieval-augmented generation (RAG)",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "4.3",
+     "title": "Sharing data.",
+     "page": 4,
+     "considerations": [
+      "Defining rules to share data",
+      "Publishing datasets",
+      "Publishing reports and visualizations",
+      "BigQuery sharing (Analytics Hub)"
+     ],
+     "structured": [
+      {
+       "text": "Defining rules to share data",
+       "children": []
+      },
+      {
+       "text": "Publishing datasets",
+       "children": []
+      },
+      {
+       "text": "Publishing reports and visualizations",
+       "children": []
+      },
+      {
+       "text": "BigQuery sharing (Analytics Hub)",
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "title": "Maintaining and automating data workloads",
+   "weight_percent": 18,
+   "page": 4,
+   "objectives": [
+    {
+     "code": "5.1",
+     "title": "Optimizing resources.",
+     "page": 4,
+     "considerations": [
+      "Minimizing costs per required business need for data",
+      "Ensuring that enough resources are available for business-critical data processes",
+      "Deciding between persistent or job-based data clusters (e.g., Dataproc)"
+     ],
+     "structured": [
+      {
+       "text": "Minimizing costs per required business need for data",
+       "children": []
+      },
+      {
+       "text": "Ensuring that enough resources are available for business-critical data processes",
+       "children": []
+      },
+      {
+       "text": "Deciding between persistent or job-based data clusters (e.g., Dataproc)",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "5.2",
+     "title": "Designing automation and repeatability.",
+     "page": 4,
+     "considerations": [
+      "Creating directed acyclic graphs (DAGs) for Cloud Composer",
+      "Scheduling and orchestrating jobs in a repeatable way"
+     ],
+     "structured": [
+      {
+       "text": "Creating directed acyclic graphs (DAGs) for Cloud Composer",
+       "children": []
+      },
+      {
+       "text": "Scheduling and orchestrating jobs in a repeatable way",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "5.3",
+     "title": "Organizing workloads based on business requirements.",
+     "page": 4,
+     "considerations": [
+      "Capacity management (e.g., BigQuery Editions and reservations)",
+      "Interactive or batch query jobs"
+     ],
+     "structured": [
+      {
+       "text": "Capacity management (e.g., BigQuery Editions and reservations)",
+       "children": []
+      },
+      {
+       "text": "Interactive or batch query jobs",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "5.4",
+     "title": "Monitoring and troubleshooting processes.",
+     "page": 4,
+     "considerations": [
+      "Observability of data processes (e.g., Cloud Monitoring, Cloud Logging, BigQuery admin panel)",
+      "Monitoring planned usage",
+      "Troubleshooting error messages, billing issues, and quotas",
+      "Manage workloads, such as jobs, queries, and compute capacity (reservations)"
+     ],
+     "structured": [
+      {
+       "text": "Observability of data processes (e.g., Cloud Monitoring, Cloud Logging, BigQuery admin panel)",
+       "children": []
+      },
+      {
+       "text": "Monitoring planned usage",
+       "children": []
+      },
+      {
+       "text": "Troubleshooting error messages, billing issues, and quotas",
+       "children": []
+      },
+      {
+       "text": "Manage workloads, such as jobs, queries, and compute capacity (reservations)",
+       "children": []
+      }
+     ]
+    },
+    {
+     "code": "5.5",
+     "title": "Maintaining awareness of failures and mitigating impact.",
+     "page": 5,
+     "considerations": [
+      "Designing system for fault tolerance and managing restarts",
+      "Running jobs in multiple regions or zones",
+      "Preparing for data corruption and missing data",
+      "Data replication and failover (e.g., Cloud SQL, Redis clusters)"
+     ],
+     "structured": [
+      {
+       "text": "Designing system for fault tolerance and managing restarts",
+       "children": []
+      },
+      {
+       "text": "Running jobs in multiple regions or zones",
+       "children": []
+      },
+      {
+       "text": "Preparing for data corruption and missing data",
+       "children": []
+      },
+      {
+       "text": "Data replication and failover (e.g., Cloud SQL, Redis clusters)",
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

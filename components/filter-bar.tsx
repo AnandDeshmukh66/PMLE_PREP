@@ -100,7 +100,7 @@ export function FilterBar({ conceptName }: { conceptName?: string | null }) {
           <option value="verified">Verified</option>
           <option value="conflict">Conflict</option>
           <option value="contested">Contested</option>
-          <option value="source_key">Single-source key</option>
+          <option value="source_key">Source key (unverified)</option>
           <option value="user_verified">Verified by you</option>
         </select>
         <select aria-label="Minimum alignment" className={selectCls} value={sp.get("minAlign") ?? ""} onChange={(e) => set("minAlign", e.target.value || null)}>

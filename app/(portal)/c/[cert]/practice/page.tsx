@@ -24,7 +24,7 @@ export default async function PracticePage({ params, searchParams }: { params: P
     prisma.examDomain.findMany({ where: { versionId: version.id }, orderBy: { number: "asc" } }),
     prisma.theoryConcept.findMany({ where: { versionId: version.id }, orderBy: [{ domainNumber: "asc" }, { order: "asc" }], select: { id: true, name: true, domainNumber: true, _count: { select: { questions: true } } } }),
     prisma.practiceSession.findMany({
-      where: { userId: user.id, kind: "practice" },
+      where: { userId: user.id, versionId: version.id, kind: "practice" },
       orderBy: { updatedAt: "desc" },
       take: 12,
       include: { questions: { select: { answeredAt: true, isCorrect: true } } },
@@ -49,7 +49,7 @@ export default async function PracticePage({ params, searchParams }: { params: P
   const initial = {
     mode: (modeParam && (modes as string[]).includes(modeParam) ? modeParam : "all") as PracticeMode,
     count: Number(str("count")) || settings.questionsPerSession,
-    domains: (str("domain") ?? "").split(",").map(Number).filter((n) => n >= 1 && n <= 6),
+    domains: (str("domain") ?? "").split(",").map(Number).filter((n) => domains.some((d) => d.number === n)),
     concepts: (str("concept") ?? "").split(",").filter(Boolean),
     shuffle: settings.shuffle,
     immediateFeedback: settings.immediateFeedback,

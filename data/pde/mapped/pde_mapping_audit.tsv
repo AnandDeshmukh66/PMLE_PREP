@@ -1,0 +1,34 @@
+# Pass 4: stratified audit of high-confidence mappings (seed 20261126, 12% per domain, at least 3).
+# Each sampled question was re-read in full (stem, all options, source explanation) and the primary objective was checked independently of Pass 2.
+# Format: qnum|agree or disagree|corrected objective.consideration (disagree only; `obj.k+sec,sec` also replaces the secondaries)|unused|note
+# Reviewer: local review in Cursor (AI-assisted, no external services); pending human sign-off.
+52|agree|||Least-privilege service account for an automated pipeline: IAM.
+76|agree|||An auditable access record through Data Access logs satisfies a regulatory mandate.
+77|agree|||Subsampling training data to shorten training is preparation for model training.
+92|agree|||Cloud SQL for a cost-sensitive 2 TB relational database without refactoring is a storage-service choice.
+130|agree|||A DML quota error resolved by loading a staging table and merging: troubleshooting quotas.
+172|agree|||Sliding windows with a 30-second duration and a 5-second period are streaming windowing.
+180|agree|||Nesting author fields instead of joining tables is a normalisation decision.
+208|agree|||Bigtable for live partial results and BigQuery for the exact final count is a storage-service choice by access pattern.
+212|agree|||Firewall rules for Dataflow worker ports by network tag are networking fundamentals.
+218|agree|||Rebuilding read-replica capacity after promoting a Cloud SQL replica is replication and failover.
+223|agree|||Dataform assertions for uniqueness and null checks are data validation.
+230|agree|||Moving Hadoop to Dataproc and Airflow to Composer with minimal change is migration planning.
+231|disagree|5.4.3+2.3,5.1||The question is resolving failing tasks from worker memory pressure and pod evictions seen on the monitoring dashboard; the decision is troubleshooting and resource sizing, not authoring orchestration.
+247|agree|||Dataplex lakes per domain and zones per team decentralise ownership: a federated governance model.
+260|agree|||Separate reservations and editions for SLA and ad hoc projects are capacity management.
+267|agree|||Nesting line items inside header rows for a tightly coupled relationship is a normalisation decision.
+274|agree|||Moving a table to CMEK from a central KMS project is encryption and key management.
+301|agree|||Dataform for SQL-as-code ELT is named in 1.2's data-preparation consideration.
+310|agree|||A materialized view for repeated filtered aggregations is a BigQuery BI feature.
+313|agree|||Dataproc Serverless instead of a cluster for a migrated batch job is a persistent versus job-based cluster decision.
+329|agree|||Lifecycle rules to Archive class and deletion after seven years are data lifecycle management.
+341|agree|||A scheduled incremental transfer from an on-premises MySQL database integrates a new source.
+346|agree|||A materialized view for repeated aggregations is a BigQuery BI feature; cost is the motivation.
+365|agree|||Train and test splits for generalisation are preparation for model training.
+401|agree|||Preemptible workers in Dataproc are a cost lever; the question tests their rules.
+430|agree|||ParDo validation, RunInference sentiment enrichment and dead-letter routing are streaming transformations with AI enrichment.
+433|agree|||Dataplex Universal Catalog for lake discovery and quality checks is cataloguing and discovery.
+439|agree|||Workflows for lightweight sequential orchestration across services is job orchestration.
+444|agree|||Materialized views for Looker Studio dashboards are a BigQuery BI feature.
+453|agree|||The TRANSFORM clause applies features consistently at training and prediction in BigQuery ML.

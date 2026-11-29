@@ -57,7 +57,7 @@ export async function loadAnalytics(userId: string, versionId: string) {
     prisma.examDomain.findMany({ where: { versionId }, orderBy: { number: "asc" } }),
     prisma.examObjective.findMany({ where: { versionId }, orderBy: { order: "asc" } }),
     prisma.theoryConcept.findMany({ where: { versionId }, include: { progress: { where: { userId } } }, orderBy: { order: "asc" } }),
-    prisma.questionAttempt.findMany({ where: { userId, question: { versionId } }, orderBy: { createdAt: "asc" }, select: { questionId: true, isCorrect: true, partial: true, createdAt: true, elapsedMs: true, mode: true, provisionalCorrect: true } }),
+    prisma.questionAttempt.findMany({ where: { userId, question: { versionId } }, orderBy: { createdAt: "asc" }, select: { questionId: true, isCorrect: true, partial: true, createdAt: true, elapsedMs: true, mode: true, provisionalCorrect: true, verificationAtTime: true } }),
     prisma.practiceSession.findMany({ where: { userId, versionId, kind: "mock", status: "submitted" }, orderBy: { submittedAt: "asc" } }),
   ]);
   const concepts = conceptRows.map(({ progress, ...c }) => ({ ...c, progress: progress[0] ?? null }));
@@ -211,6 +211,11 @@ export async function loadAnalytics(userId: string, versionId: string) {
     mockHistory,
     readiness,
     recentWrong,
+    /** Graded attempts, and how many of them were scored against a single unverified third-party key. */
+    keyProvenance: {
+      graded: attempts.filter((x) => x.isCorrect !== null).length,
+      unverifiedSource: attempts.filter((x) => x.isCorrect !== null && x.verificationAtTime === "source_key").length,
+    },
     flagged: rows.filter((r) => r.flagged).length,
     marked: rows.filter((r) => r.marked).length,
   };

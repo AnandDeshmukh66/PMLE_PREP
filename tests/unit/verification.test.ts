@@ -55,6 +55,48 @@ describe("computeVerification", () => {
     expect(computeVerification([]).status).toBe("unknown");
   });
 
+  describe("single third-party source with dissenting evidence", () => {
+    const sk = (l: string[]) => ({ kind: "source_key", labels: l });
+    const ex = (l: string[]) => ({ kind: "explanation_key", labels: l });
+    const dup = (l: string[]) => ({ kind: "duplicate_key", labels: l });
+
+    it("stays source_key when the explanation and duplicates agree with the key", () => {
+      const r = computeVerification([sk(["B"]), ex(["B"]), dup(["B"])]);
+      expect(r.status).toBe("source_key");
+      expect(r.correct).toEqual(["B"]);
+    });
+
+    it("is contested when the source's own explanation argues for another answer", () => {
+      const r = computeVerification([sk(["A"]), ex(["C"])]);
+      expect(r).toMatchObject({ status: "contested", correct: null, provisional: ["A"] });
+      expect(r.note).toBe("The source's own explanation argues for C, not its printed key (A).");
+    });
+
+    it("is contested when the same question is printed again with a different key", () => {
+      const r = computeVerification([sk(["C"]), dup(["D"])]);
+      expect(r).toMatchObject({ status: "contested", correct: null, provisional: ["C"] });
+      expect(r.note).toBe("The source prints this question again with a different key (D in this question's option order, instead of C).");
+    });
+
+    it("is contested when the answer audit flags the key", () => {
+      const r = computeVerification([sk(["B"]), { kind: "audit_flag", labels: ["B"] }]);
+      expect(r).toMatchObject({ status: "contested", correct: null, provisional: ["B"] });
+      expect(r.note).toMatch(/answer audit found the source's key \(B\) questionable/);
+    });
+
+    it("uses the explanation's labels as provisional when a partial multi-select key is contained in them", () => {
+      const r = computeVerification([{ kind: "source_key", labels: ["C"], incomplete: true }, ex(["C", "D"])]);
+      expect(r).toMatchObject({ status: "contested", correct: null, provisional: ["C", "D"] });
+      expect(r.note).toBe("The source's key (C) is incomplete for this multi-select question; its explanation names C, D.");
+    });
+
+    it("never lets dissent claims act as a second key", () => {
+      const r = computeVerification([ex(["A"]), dup(["A"])]);
+      expect(r.status).toBe("unknown");
+      expect(r.correct).toBeNull();
+    });
+  });
+
   it("lets a user override win", () => {
     const r = computeVerification([pdf(["A"]), ep(["C"]), { kind: "user_override", labels: ["C"] }]);
     expect(r.status).toBe("user_verified");

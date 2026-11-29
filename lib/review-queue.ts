@@ -13,6 +13,18 @@ export const ISSUE_TEXT: Record<string, [string, string]> = {
   uncertain_extraction: ["error", "The extractor was not confident about this question's text. Compare it with the source before publishing."],
   ocr_text: ["error", "This question was read with OCR (scanned page or screenshot) and needs a manual check against the source."],
   answer_missing_in_source: ["warning", "The source shows no answer for this question; learners only get provisional feedback."],
+  explanation_contradicts_key: ["warning", "The source's own explanation argues for a different answer than its printed key. The question is contested and graded provisionally."],
+  inconsistent_duplicate_key: ["warning", "The source prints this question again with a different answer key. Neither copy is graded authoritatively until a reviewer decides."],
+  answer_audit_flag: ["warning", "The offline answer audit flagged this key as questionable (see the answer verification report). The question is graded provisionally."],
+  choose_count_mismatch: ["warning", "The stem asks for more answers than the printed key lists, so the key is incomplete."],
+  pdf_text_corrected: ["info", "An embedded PDF text extraction error was corrected by an audited manual override; the original wording is kept in the occurrence's raw text."],
+  // Issue key of PDE banks generated before the rename to pdf_text_corrected.
+  ocr_text_corrected: ["info", "An embedded PDF text extraction error was corrected by an audited manual override; the original wording is kept in the occurrence's raw text."],
+  explanation_marker_corrected: ["info", "A contradictory marker in the source's explanation was corrected for display by an audited override; the original explanation is kept in the occurrence's raw record."],
+  source_typo_corrected: ["info", "A typo in the source was corrected by an audited manual override; the original wording is kept in the occurrence's raw text."],
+  options_restored_from_explanation: ["info", "The source printed the options garbled; they were restored from the source's explanation by an audited manual override."],
+  option_label_corrected: ["info", "A misprinted option letter was corrected by an audited manual override."],
+  explanation_image_only: ["info", "The source's explanation is an image only; it is shown as an exhibit."],
 };
 
 /** Extraction methods whose output must be manually checked before publish. */

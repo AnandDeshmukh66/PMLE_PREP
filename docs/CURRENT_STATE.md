@@ -6,10 +6,10 @@ Status labels: **Working** (implemented and exercised by tests or manual runs), 
 
 ## 1. Overview
 
-PMLE Prep is an internal study portal for professional-certification exam practice. It started as a single-certification (Google Cloud Professional Machine Learning Engineer, "PMLE") question-bank viewer and now supports multiple certifications, each with immutable, versioned content. Learners practise questions, take timed mock exams, track theory coverage and progress; administrators review the question bank's coverage and quality (read-only) and take server backups. Content is loaded offline with `scripts/import-db.ts`; there is no in-app content management, upload or ingestion.
+PMLE Prep is an internal study portal for professional-certification exam practice. It started as a single-certification (Google Cloud Professional Machine Learning Engineer, "PMLE") question-bank viewer and now supports multiple certifications, each with immutable, versioned content. Learners practise questions, take timed mock exams, track theory coverage and progress; administrators review the question bank's coverage and quality (read-only) and take server backups. Content is loaded offline with `scripts/import-db.ts` (PMLE) and `scripts/import-cert.ts` plus `scripts/publish-cert.ts` (PDE and later certifications); there is no in-app content management, upload or ingestion.
 
 - Sign-in is by company email only (no password). See section 6.
-- Content shipped: PMLE 2026, bootstrapped from a local PDF and an ExamPrepper capture (339 canonical questions, 149 theory concepts, mapped to the June 2026 exam guide). Professional Data Engineer (PDE) exists as a certification record with **no published content** on the production database; test/demo drafts for it were created only in a separate `demo_e2e` schema.
+- Content shipped: PMLE 2026, bootstrapped from a local PDF and an ExamPrepper capture (339 canonical questions, 149 theory concepts, mapped to the June 2026 exam guide). Professional Data Engineer (PDE) exists as a certification record with **no published content** on the production database. A complete PDE 2026 bank (469 third-party questions, 5 domains, 67 theory concepts) is ready in `data/pde/processed/pde_bank.json` and has been imported and published only in local test databases; the production import awaits approval ([pre-production report](implementation-plans/professional-data-engineer-preproduction-verification.md)).
 - Source repository: a single commit exists (`5183c75`); essentially all multi-user and multi-certification work is **uncommitted** in the working tree (`git status --short` lists 116 entries on 2026-11-20, including untracked directories).
 
 ## 2. Technology stack
@@ -39,7 +39,7 @@ app/
 components/                           client + shared UI (autosave, runners, sidebar)
 lib/                                  business logic, server actions, auth, data access
 prisma/                               schema.prisma (SQLite, source of truth), postgres/ (generated schema + own migrations), migrations/
-scripts/                              db.mjs, import-db.ts, verify-exam-weights.ts, pdf_extract.py, backup, copy and claim scripts, Python pipeline
+scripts/                              db.mjs, import-db.ts, import-cert.ts, publish-cert.ts, pde/ (PDE pipeline), verify-exam-weights.ts, pdf_extract.py, backup, copy and claim scripts, Python pipeline
 tests/                                unit, integration, e2e
 data/                                 SQLite DB, backups, raw/processed PMLE source data, taxonomy (mostly gitignored)
 docs/                                 documentation
@@ -168,6 +168,10 @@ In-app exam ingestion (PDF, website and JSON uploads, OCR, the job worker, draft
 
 - **Canonical questions:** `lib/canonicalize.ts` merges `SourceOccurrence` rows (per source) into `CanonicalQuestion` rows using exact and approved fuzzy duplicate links; answer keys become `AnswerClaim` rows and `lib/verification.ts` derives the verification status.
 - **PMLE bootstrap (offline path):** `scripts/pipeline.py` (Python) produces `data/processed/bank.json`; `scripts/import-db.ts` imports it into a draft (`npm run setup` also publishes it). This is how PMLE 2026 was created and is the only way content enters the database.
+- **PDE and later certifications (offline path):** `npm run pde:bank` runs the Python pipeline in `scripts/pde/` (guide and question extraction, answer audit with `data/pde/normalized/pde_manual_overrides.json`, mapping finalisation, bank build and validation). `npm run pde:import` (`scripts/import-cert.ts`) imports a bank into a **draft** only; it refuses PMLE, refuses an occupied version label unless `--replace-empty-draft` is given and the draft is empty, and fails if PMLE's snapshot changes. `npm run pde:preflight` (`scripts/publish-cert.ts`) is a read-only check; `npm run pde:publish -- --actor <email>` reruns the preflight, then submits for review and publishes.
+- **Single-source answer keys and dissent:** a key from one third-party source is `source_key`, shown as "Source key (unverified)" / "Source-provided answer (unverified)". The claim kinds `explanation_key`, `duplicate_key` and `audit_flag` record dissenting evidence; they make a question `contested` (provisional feedback, not graded) but never count as a key. A question has one `duplicate_key` claim per conflicting partner copy, holding the partner's key re-lettered into this question's options; the partner's printed key is kept in the occurrence's raw claims.
+- **PDE review provenance:** mapping provenance is `ai_semantic_review` or `ai_targeted_review` (AI-assisted review in Cursor, not human verification; the importer refuses banks with the old `semantically_reviewed` / `manually_verified` labels). Human-approved decisions are recorded separately: the 24 low-confidence mappings in `data/pde/mapped/pde_mapping_decisions.tsv` (`review_decision` on each mapping), and the 17 contested answers, 20 text corrections and the Q444 explanation-marker correction in `data/pde/normalized/pde_manual_overrides.json`.
+- **Multi-select instruction:** `lib/select-instruction.ts`. The card and mock runner show "Choose N" only when the stem prints "(Choose N)"; when multi-select is inferred from the key they show "Select the correct answer(s)".
 - **Exam guide weights:** `scripts/verify-exam-weights.ts` reads the official guide PDF with `scripts/pdf_extract.py` (PyMuPDF) and compares it with the stored weights.
 - **Retained, unused tables:** `IngestionJob` and `UploadedFile` stay in the schema and the database unchanged. `/api/pdf` still serves `UploadedFile.data` when a source has one, then falls back to `data/raw/pdf/`.
 
@@ -217,16 +221,19 @@ Local commands: `npm run setup` (migrate + generate + import PMLE bank), `npm ru
 
 ## 16. Testing and validation
 
-Last run on 2026-11-24 (after the removal of Data Settings and ingestion; re-run before relying on these numbers):
+Last run on 2026-11-28 (after the PDE human-review decisions, local databases only; re-run before relying on these numbers):
 
 | Suite | Result |
 |---|---|
-| `tsc --noEmit`, `eslint .`, `next build` | clean (the build prints a Next.js security advisory for 16.4.3; see section 17) |
-| Vitest on PostgreSQL via PGlite (`TEST_PG_URL`, `--no-file-parallelism`, `pglite-server --max-connections=4`) | 145 passed, 3 skipped |
-| Vitest on SQLite | 148 passed |
-| Playwright e2e (SQLite database, port 3100) | 25 passed |
+| `tsc --noEmit`, `eslint .`, `next build` | clean (the build prints a Next.js security advisory; see section 17) |
+| Vitest on PostgreSQL via PGlite (`TEST_PG_URL` with `sslmode=disable&connection_limit=1&pgbouncer=true`, `--no-file-parallelism`, `pglite-server --max-connections=4`) | 169 passed, 3 skipped |
+| Vitest on SQLite | 172 passed |
+| Playwright e2e (SQLite database, port 3100; PMLE and PDE published) | 28 passed |
+| `verify-exam-weights.ts` for PMLE (6 sections) and PDE (5 sections, `--guide data/raw/guide/pde_exam_guide.pdf`) | PASS for both |
 
-- Test files: `tests/unit/*` (grading, allocation, selection, verification, dedupe, auth rules, bulk SQL, stats/plan, blueprint and filters, exhibits, distribution card, weight verifier), `tests/integration/*` (app data, multi-user, source abstraction, coverage, SQLite-only migration), `tests/e2e/app.spec.ts` (includes a learner source-leak suite and an admin provenance suite).
+- Test files: `tests/unit/*` (grading, allocation, selection, verification, dedupe, auth rules, bulk SQL, stats/plan, blueprint and filters, exhibits, distribution card, weight verifier), `tests/integration/*` (app data, multi-user, source abstraction, coverage, multi-certification isolation, SQLite-only migration), `tests/e2e/app.spec.ts` (includes a learner source-leak suite, an admin provenance suite and a PDE suite).
+- `tests/e2e/prepare-db.ts` publishes PMLE, seeds an unpublished PMLE draft, then imports PDE as a draft and publishes it with the same scripts used in production. Sign-ins are rate-limited per client address (30 per 10 minutes), so the PDE e2e group sends its own `x-forwarded-for`.
+- Prisma resolves a relative SQLite `file:` URL against the schema folder; use an absolute path for CLI scripts such as `verify-exam-weights.ts`.
 - PGlite's socket server allows one connection by default; the backup round-trip test opens a second client, so start it with `--max-connections` above 1.
 - The Prisma client is generated for **one** provider at a time; switching between SQLite tests/e2e and PostgreSQL requires `npm run db:generate` with the right `DATABASE_URL`. Running Vitest with `TEST_PG_URL` set in the shell silently selects PostgreSQL.
 - **Never run tests against Neon.** Tests create and drop schemas named `test_*`.

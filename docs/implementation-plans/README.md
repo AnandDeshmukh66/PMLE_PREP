@@ -6,6 +6,7 @@ This folder holds one plan per **significant** feature or change. Add one only w
 |---|---|
 | [exam-guide-mapping.md](exam-guide-mapping.md): Questions & Review consolidation, learner source abstraction, Exam Coverage & Quality | Completed 2026-11-21 |
 | [remove-data-settings-and-exam-ingestion.md](remove-data-settings-and-exam-ingestion.md): removal of Data Settings, Add Certification and in-app exam ingestion; Exam Coverage & Quality kept read-only and published-only | Completed 2026-11-24 |
+| [professional-data-engineer-integration-plan.md](professional-data-engineer-integration-plan.md): Professional Data Engineer as the second certification (offline extraction, mapping, draft import, guarded publish); results in [professional-data-engineer-preproduction-verification.md](professional-data-engineer-preproduction-verification.md) | In progress: phases 1–5 done locally 2026-11-26; production import and publish await approval |
 
 ## When to write a plan
 

@@ -1,0 +1,644 @@
+{
+ "_doc": "Auditable corrections and answer-review decisions for the third-party (CertyIQ) PDE question bank. Applied by scripts/pde/audit_answers.py, which fails if any 'original' value no longer matches the extracted source, so an override can never silently apply to different text. The extracted source values stay untouched in data/pde/normalized/pde_questions.jsonl and data/pde/raw/; every corrected question keeps its original values in its raw record and carries an issue flag that names the correction. Review decisions never change a printed answer key: they only add evidence (an explanation key or an audit flag) so the app marks the answer 'contested' and gives provisional feedback. Approval, evidence basis and the reviewed explanation claims are recorded below; reviewed explanation claims are metadata only and never become answer keys.",
+ "reviewer": "Local review in Cursor (AI-assisted, no external services); pending human sign-off in the pre-production review",
+ "reviewed_at": "2026-11-26",
+ "approval": {
+  "approved_by": "human reviewer",
+  "approved_at": "2026-11-28",
+  "packet": "data/pde/reports/pde_human_review_packet.md",
+  "scope": "All 20 corrections, the answer decisions for the 17 contested questions, the explanation-claim reviews and the Q444 presentation correction below. Approval accepts the corrections as editorial normalisation; corrections with evidence_basis 'sibling_copy' rely on a duplicate copy in the same source and are not independently verified."
+ },
+ "evidence_basis_values": {
+  "same_question": "Evidence inside the same question (its stem, options, explanation or PDF page).",
+  "sibling_copy": "Evidence is a duplicate copy of the question elsewhere in the same source (sibling_qnums); not independent source confirmation.",
+  "bank_convention": "The spelling used throughout the same source.",
+  "product_naming": "The documented product, role or function name."
+ },
+ "corrections": [
+  {
+   "id": "pde-q088-options",
+   "qnum": 88,
+   "field": "options",
+   "issue": "options_restored_from_explanation",
+   "original": [
+    {
+     "label": "A",
+     "text": "Add a filtering step to skip these types of errors in the future, extract erroneous rows from logs. that transforms the data, extract erroneous rows from logs. . that can be stored to PubSub later."
+    }
+   ],
+   "corrected": [
+    {
+     "label": "A",
+     "text": "Add a filtering step to skip these types of errors in the future, extract erroneous rows from logs."
+    },
+    {
+     "label": "B",
+     "text": "Add a try… catch block to your DoFn that transforms the data, extract erroneous rows from logs."
+    },
+    {
+     "label": "C",
+     "text": "Add a try… catch block to your DoFn that transforms the data, write erroneous rows to Pub/Sub directly from the DoFn."
+    },
+    {
+     "label": "D",
+     "text": "Add a try… catch block to your DoFn that transforms the data, use a sideOutput to create a PCollection that can be stored to Pub/Sub later."
+    }
+   ],
+   "rationale": "The question block (PDF page 89) prints only a garbled option A that merges fragments of options A, B and D, so the printed key D is not among the options. The source's own explanation (pages 89-90) repeats all four options in full as '1. A. ... 4. D. ...'. The options are taken from that listing. Two print artifacts are normalised: the broken glyph in 'try¦ catch' is restored as the ellipsis 'try… catch', and the line-wrap duplicate 'Pub/Sub PubSub' in option C is reduced to 'Pub/Sub'. The answer key D is unchanged and agrees with the explanation (dead-letter side output).",
+   "evidence": "PDF page 89 'Question: 88' option block versus the 'Explanation:' listing on pages 89-90.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q224-label",
+   "qnum": 224,
+   "field": "option_label",
+   "issue": "option_label_corrected",
+   "original": {
+    "options": [
+     "A",
+     "B",
+     "G",
+     "D"
+    ],
+    "answer": [
+     "G"
+    ]
+   },
+   "corrected": {
+    "from": "G",
+    "to": "C"
+   },
+   "explanation_replacements": 4,
+   "rationale": "The source prints the third option as 'G.' between B and D, and its key and explanation also say 'G'. The letter is a sequence typo: the option is the third of four. It is relabelled C in the options, the answer key and the four 'G' references in the explanation, so learners see A-D consistently. The option text is unchanged.",
+   "evidence": "PDF pages 214-215 'Question: 224'.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q236-typo",
+   "qnum": 236,
+   "field": "option_text",
+   "issue": "source_typo_corrected",
+   "label": "A",
+   "original": "Create a highly available Cloud SQL instance in region Create a highly available read replica in region B.",
+   "corrected": "Create a highly available Cloud SQL instance in region A. Create a highly available read replica in region B.",
+   "rationale": "Option A omits the region letter ('in region Create'); options B, C and D all read 'in region A.' and option A itself later refers to 'when Region A is down'. Only the missing 'A.' is restored; the key C is unaffected.",
+   "evidence": "PDF page 226 'Question: 236'.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q434-ocr",
+   "qnum": 434,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "option:B",
+     "from": "INEORMATION_SCHEMA. JOBS",
+     "to": "INFORMATION_SCHEMA.JOBS"
+    }
+   ],
+   "rationale": "Embedded PDF text extraction error in the BigQuery view name; the source's own explanation names INFORMATION_SCHEMA.JOBS.",
+   "evidence": "Q434 explanation: 'The INFORMATION_SCHEMA.JOBS view provides detailed information about BigQuery jobs'.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q453-ocr",
+   "qnum": 453,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "average_transaction_anount_last_24_hours",
+     "to": "average_transaction_amount_last_24_hours"
+    },
+    {
+     "in": "stem",
+     "from": "timewindow",
+     "to": "time-window"
+    },
+    {
+     "in": "option:A",
+     "from": "TRANSTORM clause within the CELEATL MODEL",
+     "to": "TRANSFORM clause within the CREATE MODEL"
+    },
+    {
+     "in": "option:B",
+     "from": "implement a",
+     "to": "Implement a"
+    }
+   ],
+   "rationale": "Embedded PDF text extraction errors in BigQuery ML syntax and a feature name. The same question appears cleanly as Q342 ('TRANSFORM clause within the CREATE MODEL statement', 'average_transaction_amount_last_24_hours', 'time-window').",
+   "evidence": "Q342 and the Q453 explanation ('The `TRANSFORM` clause in BigQuery ML').",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    342
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q455-ocr",
+   "qnum": 455,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "average_transaction_anount_last_24_hours",
+     "to": "average_transaction_amount_last_24_hours"
+    },
+    {
+     "in": "stem",
+     "from": "timewindow",
+     "to": "time-window"
+    },
+    {
+     "in": "option:A",
+     "from": "TRANSTORM clause within the CELEATL MODEL",
+     "to": "TRANSFORM clause within the CREATE MODEL"
+    },
+    {
+     "in": "option:B",
+     "from": "implement a",
+     "to": "Implement a"
+    }
+   ],
+   "rationale": "Same embedded PDF text extraction errors as Q453, of which Q455 is a verbatim repeat in the source; the clean wording is in Q342.",
+   "evidence": "Q342, Q453.",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    342,
+    453
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q454-ocr",
+   "qnum": 454,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "us-cenLral1",
+     "to": "us-central1"
+    },
+    {
+     "in": "stem",
+     "from": "us-eastI",
+     "to": "us-east1"
+    },
+    {
+     "in": "stem",
+     "from": "us-cent rall",
+     "to": "us-central1"
+    },
+    {
+     "in": "option:A",
+     "from": "bq 1cad",
+     "to": "bq load"
+    },
+    {
+     "in": "option:B",
+     "from": "us-central I to us-easel.",
+     "to": "us-central1 to us-east1."
+    },
+    {
+     "in": "option:C",
+     "from": "n-nant.ral)",
+     "to": "us-central1."
+    },
+    {
+     "in": "option:D",
+     "from": "BigQuery lables in us-controll to us-casc1.Mark this item for later review.",
+     "to": "BigQuery tables in us-central1 to us-east1."
+    }
+   ],
+   "rationale": "Heavy embedded PDF text extraction damage to region names and commands, plus an exam-simulator artifact ('Mark this item for later review.') fused into option D. The same question appears cleanly as Q442 (and Q340), whose wording is used for exactly these tokens; the option order of Q454 is unchanged.",
+   "evidence": "Q442 options: 'use bq load to restore to us-east1', 'Configure BigQuery cross-region dataset replication from us-central1 to us-east1.', 'Take daily BigQuery table snapshots in us-central1.', 'stream data changes from BigQuery tables in us-central1 to us-east1.'",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    442,
+    340
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q464-ocr",
+   "qnum": 464,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "You operating",
+     "to": "You are operating"
+    },
+    {
+     "in": "option:A",
+     "from": "used_byles",
+     "to": "used_bytes"
+    },
+    {
+     "in": "option:B",
+     "from": "num undelivered messages",
+     "to": "num_undelivered_messages"
+    },
+    {
+     "in": "option:C",
+     "from": "used_byLes",
+     "to": "used_bytes"
+    },
+    {
+     "in": "option:D",
+     "from": "num undelivered messages",
+     "to": "num_undelivered_messages"
+    }
+   ],
+   "rationale": "Embedded PDF text extraction errors in the Cloud Monitoring metric names subscription/num_undelivered_messages and instance/storage/used_bytes, and a dropped 'are'. The same question appears cleanly as Q120.",
+   "evidence": "Q120 stem and options.",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    120
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q120-typo",
+   "qnum": 120,
+   "field": "text",
+   "issue": "source_typo_corrected",
+   "replacements": [
+    {
+     "in": "option:A",
+     "from": "instance/storage/ used_bytes",
+     "to": "instance/storage/used_bytes"
+    },
+    {
+     "in": "option:B",
+     "from": "instance/storage/ used_bytes",
+     "to": "instance/storage/used_bytes"
+    },
+    {
+     "in": "option:C",
+     "from": "subscription/ num_undelivered_messages",
+     "to": "subscription/num_undelivered_messages"
+    },
+    {
+     "in": "option:D",
+     "from": "subscription/ num_undelivered_messages",
+     "to": "subscription/num_undelivered_messages"
+    }
+   ],
+   "rationale": "The source prints a space inside the metric names in four places; the same names appear unbroken elsewhere in the same options.",
+   "evidence": "Q120 options C and D ('instance/storage/used_bytes'), options A and B ('subscription/num_undelivered_messages').",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q340-ocr",
+   "qnum": 340,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "option:C",
+     "from": "ns-central1",
+     "to": "us-central1"
+    }
+   ],
+   "rationale": "Embedded PDF text extraction error in the region name; the stem and the other options say us-central1.",
+   "evidence": "Q340 stem; Q442 option C.",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    442
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q442-ocr",
+   "qnum": 442,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "us-east.1",
+     "to": "us-east1"
+    }
+   ],
+   "rationale": "Stray period inside the region name; the options say us-east1.",
+   "evidence": "Q442 options A, C, D.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q218-ocr",
+   "qnum": 218,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "instance in Region' with",
+     "to": "instance in Region1 with"
+    },
+    {
+     "in": "stem",
+     "from": "event in Region' requires",
+     "to": "event in Region1 requires"
+    }
+   ],
+   "rationale": "The digit 1 of 'Region1' is misread as an apostrophe; the stem names Region2 and Region3 alongside it.",
+   "evidence": "Q218 stem ('read replica in Region2 and another read replica in Region3').",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q428-ocr",
+   "qnum": 428,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "proprietary, vene specific format",
+     "to": "proprietary, vendor-specific format"
+    }
+   ],
+   "rationale": "Embedded PDF text extraction error; the same question appears cleanly as Q322.",
+   "evidence": "Q322 stem: 'stored in a proprietary, vendor-specific format'.",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    322
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q430-ocr",
+   "qnum": 430,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "email addresses ind enrich",
+     "to": "email addresses and enrich"
+    },
+    {
+     "in": "option:B",
+     "from": "BigQuery ML. GENERATE_TEXT",
+     "to": "BigQuery ML.GENERATE_TEXT"
+    }
+   ],
+   "rationale": "Embedded PDF text extraction error and a stray space in a function name; the same question appears cleanly as Q333.",
+   "evidence": "Q333 stem: 'validate email addresses and enrich unstructured comment strings'; Q333 option A: 'BigQuery ML.GENERATE_TEXT command'.",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    333
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q435-ocr",
+   "qnum": 435,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "processes loT events",
+     "to": "processes IoT events"
+    }
+   ],
+   "rationale": "The capital I of 'IoT' is misread as a lowercase l.",
+   "evidence": "Standard abbreviation used throughout the bank (e.g. Q23, Q50).",
+   "evidence_basis": "bank_convention"
+  },
+  {
+   "id": "pde-q439-ocr",
+   "qnum": 439,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "Vertex Al batch prediction",
+     "to": "Vertex AI batch prediction"
+    }
+   ],
+   "rationale": "The capital I of 'AI' is misread as a lowercase l; the same question appears cleanly as Q334.",
+   "evidence": "Q334 stem: 'followed by a Vertex AI batch prediction'.",
+   "evidence_basis": "sibling_copy",
+   "sibling_qnums": [
+    334
+   ],
+   "independently_verified": false
+  },
+  {
+   "id": "pde-q037-typo",
+   "qnum": 37,
+   "field": "text",
+   "issue": "source_typo_corrected",
+   "replacements": [
+    {
+     "in": "option:B",
+     "from": "Clod Pub/Sub",
+     "to": "Cloud Pub/Sub"
+    }
+   ],
+   "rationale": "Misspelled product name.",
+   "evidence": "Q37 stem: 'Google Cloud Pub/Sub topic'.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q244-typo",
+   "qnum": 244,
+   "field": "text",
+   "issue": "source_typo_corrected",
+   "replacements": [
+    {
+     "in": "option:A",
+     "from": "biquery.jobUser",
+     "to": "bigquery.jobUser"
+    }
+   ],
+   "rationale": "Misspelled IAM role name (roles/bigquery.jobUser).",
+   "evidence": "BigQuery predefined role naming.",
+   "evidence_basis": "product_naming"
+  },
+  {
+   "id": "pde-q387-typo",
+   "qnum": 387,
+   "field": "text",
+   "issue": "source_typo_corrected",
+   "replacements": [
+    {
+     "in": "option:C",
+     "from": "BiqQuery API",
+     "to": "BigQuery API"
+    }
+   ],
+   "rationale": "Misspelled product name.",
+   "evidence": "Option D of the same question: 'BigQuery Data Transfer Service'.",
+   "evidence_basis": "same_question"
+  },
+  {
+   "id": "pde-q436-ocr",
+   "qnum": 436,
+   "field": "text",
+   "issue": "pdf_text_corrected",
+   "replacements": [
+    {
+     "in": "stem",
+     "from": "ML. GENERATE_TEXT",
+     "to": "ML.GENERATE_TEXT"
+    },
+    {
+     "in": "option:C",
+     "from": "ML. GENERATE_TEXT",
+     "to": "ML.GENERATE_TEXT"
+    },
+    {
+     "in": "option:D",
+     "from": "ML. GENE.RATE_TRXT",
+     "to": "ML.GENERATE_TEXT"
+    }
+   ],
+   "rationale": "The embedded PDF text splits the BigQuery ML function name and garbled it in option D.",
+   "evidence": "BigQuery ML function ML.GENERATE_TEXT, named correctly after the stray space in the stem and option C.",
+   "evidence_basis": "product_naming"
+  }
+ ],
+ "answer_reviews": [
+  {
+   "qnum": 231,
+   "decision": "contested",
+   "key_incomplete": true,
+   "explanation_labels": [
+    "C",
+    "D"
+   ],
+   "rationale": "The stem says '(Choose two.)' but the printed key lists only C. The source's explanation states that options C and D are the correct choices. The key is incomplete, so the question is graded provisionally (C, D) rather than against the one-letter key.",
+   "approved_decision": "Keep contested and unscored. Provisional feedback C, D from the source's explanation; the printed key C is preserved.",
+   "rationale_kind": "ai_review_conclusion"
+  },
+  {
+   "qnum": 413,
+   "decision": "contested",
+   "audit_flag": true,
+   "rationale": "A 'NOT true' question whose key (B) assumes Bigtable IAM could not be granted per table. The source's explanation states the opposite ('IAM does allow control at table level', 'Option A is correct') while still keying B, so it contradicts itself; Bigtable now supports table-level IAM, which makes the premise of the key outdated. Kept for practice with provisional feedback only.",
+   "approved_decision": "Keep contested and unscored. No definitive answer is selected, because the source's explanation identifies several potentially false statements.",
+   "rationale_kind": "ai_review_conclusion"
+  },
+  {
+   "qnum": 418,
+   "decision": "contested",
+   "explanation_labels": [
+    "C"
+   ],
+   "rationale": "The key is A (field promotion) but the source's explanation opens with 'The preferred method ... is Salting' (C) and argues for it. Bigtable's schema-design guidance recommends field promotion over salting for time series, so the key is plausible, but the source contradicts itself and the question is not graded authoritatively.",
+   "approved_decision": "Keep contested and unscored. The disagreement between the printed key A and the explanation's C is not resolved without authoritative evidence.",
+   "rationale_kind": "ai_review_conclusion"
+  }
+ ],
+ "exhibit_reviews": [
+  {
+   "qnum": 9,
+   "finding": "Stem exhibit is the failing SQL statement with its syntax error; the explanation exhibit is the documentation excerpt on _TABLE_SUFFIX. Both are rendered where they appear."
+  },
+  {
+   "qnum": 15,
+   "finding": "Flagged in planning as a possible visual reference. The stem's 'exhibit' is a verb ('do not exhibit strong consistency'); no exhibit is referenced or missing."
+  },
+  {
+   "qnum": 44,
+   "finding": "Options A and B are index configurations printed as images; they are rendered inside the options."
+  },
+  {
+   "qnum": 243,
+   "finding": "All four options are SQL queries printed as images, and the 'Explanation:' section is an image only. That image repeats option A's query (SELECT * EXCEPT(feature1), IFNULL(feature1, 0) AS feature1_cleaned), consistent with the key A. Rendered as the source explanation."
+  }
+ ],
+ "presentation_corrections": [
+  {
+   "id": "pde-q444-explanation-marker",
+   "qnum": 444,
+   "field": "explanation",
+   "issue": "explanation_marker_corrected",
+   "replacements": [
+    {
+     "from": "❌Option A: Create a materialized view",
+     "to": "✅Option A: Create a materialized view"
+    }
+   ],
+   "rationale": "Presentation correction only. The source marks option A with the incorrect-option marker while the same paragraph says 'This option is correct' and the explanation opens with option A as the correct answer. Only the marker is changed; the original explanation is kept in the occurrence's raw record (raw.explanation_original).",
+   "evidence": "Q444 explanation: 'Explanation of the Correct Answer' (option A) and 'This option is correct.'",
+   "evidence_basis": "same_question"
+  }
+ ],
+ "answer_decisions": {
+  "approved_by": "human reviewer",
+  "approved_at": "2026-11-28",
+  "decision": "contested",
+  "note": "All 17 stay contested and available for practice with provisional feedback only; no key is replaced and none is graded authoritatively by default.",
+  "questions": {
+   "231": "Provisional C, D (explanation); printed key C kept.",
+   "245": "Duplicate conflict with Q460; both kept contested.",
+   "460": "Duplicate conflict with Q245; both kept contested.",
+   "320": "Duplicate conflict with Q444 (two answers versus one); provisional B, D kept; no answer-count instruction added.",
+   "444": "Duplicate conflict with Q320 (one answer versus two); provisional A kept.",
+   "328": "Duplicate conflict with Q438; both kept contested.",
+   "438": "Duplicate conflict with Q328; both kept contested.",
+   "338": "Duplicate conflict with Q449; both kept contested.",
+   "449": "Duplicate conflict with Q338; both kept contested.",
+   "340": "Duplicate conflicts with Q442 and Q454; all three kept contested.",
+   "442": "Duplicate conflict with Q340; all three kept contested.",
+   "454": "Duplicate conflict with Q340; all three kept contested.",
+   "342": "Duplicate conflicts with Q453 and Q455; all three kept contested.",
+   "453": "Duplicate conflict with Q342; all three kept contested.",
+   "455": "Duplicate conflict with Q342; all three kept contested.",
+   "413": "No definitive answer: the explanation identifies several potentially false statements.",
+   "418": "Printed key A versus explanation C left unresolved without authoritative evidence."
+  }
+ },
+ "explanation_claim_reviews": [
+  {
+   "qnum": 338,
+   "labels": [
+    "C"
+   ],
+   "quote": "Correct option: C – Use customer-managed encryption keys (CMEK)",
+   "note": "Opening line names option C; the automated detector missed the en-dash form."
+  },
+  {
+   "qnum": 342,
+   "labels": [
+    "D"
+   ],
+   "quote": "Option D directly satisfies the requirement",
+   "note": "The explanation argues for option D throughout its analysis."
+  },
+  {
+   "qnum": 449,
+   "labels": [
+    "C"
+   ],
+   "quote": "- Option C: Use AEAD functions and delete keys when employees leave the organization",
+   "note": "Stated under the explanation's 'Correct Answer' heading."
+  },
+  {
+   "qnum": 453,
+   "labels": [
+    "A"
+   ],
+   "quote": "- Option A: Correct. The `TRANSFORM` clause",
+   "note": "Option-by-option analysis marks A as correct; also restated under 'Correct Answer'."
+  },
+  {
+   "qnum": 455,
+   "labels": [
+    "A"
+   ],
+   "quote": "- Option A: Correct. The `TRANSFORM` clause",
+   "note": "Verbatim repeat of Q453's explanation."
+  }
+ ]
+}

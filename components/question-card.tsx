@@ -9,6 +9,7 @@ import { enqueue, type KeyEvent, newClientId, useKeyEvents } from "@/lib/sync-cl
 import { LEGACY_LABEL } from "@/lib/filters";
 import type { CardImage } from "@/lib/exhibits";
 import type { QuestionCardData } from "@/lib/question-data";
+import { chooseCount, selectInstruction } from "@/lib/select-instruction";
 import { cn } from "@/lib/utils";
 import { VERIFICATION_HELP, VERIFICATION_LABEL, type Verification } from "@/lib/verification";
 import { AlignmentBadge, DomainBadge, LegacyBadge, VerificationBadge } from "./badges";
@@ -22,24 +23,56 @@ const CLAIM_LABEL: Record<string, string> = {
   original_key: "Original key",
   community_vote: "Community vote (top)",
   user_override: "Your resolution",
+  explanation_key: "Source explanation argues for",
+  duplicate_key: "Same question elsewhere in the source (its key in this question's option order)",
+  audit_flag: "Key flagged by answer audit",
 };
 
-export function StemText({ stem, images }: { stem: string; images: CardImage[] }) {
-  const parts = stem.split(/(\[\[img:\d+\]\])/g);
+const URL_RE = /(https?:\/\/[^\s<>"]+)/g;
+
+function Linkified({ text }: { text: string }) {
   return (
-    <div className="prose-q text-[15px] text-fg">
-      {parts.map((p, i) => {
-        const m = /\[\[img:(\d+)\]\]/.exec(p);
-        if (!m) return <span key={i}>{p}</span>;
+    <>
+      {text.split(URL_RE).map((p, i) => {
+        if (i % 2 === 0) return p;
+        const url = p.replace(/[.,;:!?)\]]+$/, "");
+        return (
+          <span key={i}>
+            <a href={url} target="_blank" rel="noopener noreferrer" className="break-all text-accent underline-offset-2 hover:underline">
+              {url}
+            </a>
+            {p.slice(url.length)}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+/** Text with `[[img:N]]` exhibit placeholders, rendered with span-only markup so it is valid inside option buttons. */
+export function ExhibitText({ text, images, linkify = false }: { text: string; images: CardImage[]; linkify?: boolean }) {
+  return (
+    <>
+      {text.split(/(\[\[img:\d+\]\])/g).map((p, i) => {
+        const m = /^\[\[img:(\d+)\]\]$/.exec(p);
+        if (!m) return <span key={i}>{linkify ? <Linkified text={p} /> : p}</span>;
         const img = images[Number(m[1])];
         if (!img) return <span key={i} className="text-warn">[exhibit unavailable]</span>;
         return (
-          <span key={i} className="my-3 block">
+          <span key={i} className="my-3 block first:mt-0 last:mb-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={img.local ?? img.remote} alt={`Exhibit ${Number(m[1]) + 1}`} className="max-h-[520px] max-w-full rounded-lg border border-line bg-white/95 p-1" />
           </span>
         );
       })}
+    </>
+  );
+}
+
+export function StemText({ stem, images }: { stem: string; images: CardImage[] }) {
+  return (
+    <div className="prose-q text-[15px] text-fg">
+      <ExhibitText text={stem} images={images} />
     </div>
   );
 }
@@ -198,7 +231,7 @@ export function QuestionCard({ data, sessionId, immediateFeedback = true, keyboa
         <AlignmentBadge score={data.alignmentScore} band={data.alignmentBand} />
         <VerificationBadge status={data.verification} />
         <LegacyBadge status={data.legacyStatus} />
-        {multi && <Badge tone="violet">Choose {data.selectCount}</Badge>}
+        {multi && <Badge tone="violet">{selectInstruction(data.stem, data.selectCount)}</Badge>}
         <span className="ml-auto text-[11px] text-faint">{data.subtopic}</span>
       </div>
       <div className="px-5 pt-5 pb-4">
@@ -243,7 +276,9 @@ export function QuestionCard({ data, sessionId, immediateFeedback = true, keyboa
                 >
                   {o.label}
                 </span>
-                <span className="prose-q flex-1 text-[13.5px] text-fg-2">{o.text}</span>
+                <span className="prose-q min-w-0 flex-1 text-[13.5px] text-fg-2">
+                  <ExhibitText text={o.text} images={data.images} />
+                </span>
                 {st === "correct-picked" && <CheckCircle2 className="size-4 shrink-0 text-ok" />}
                 {st === "correct-missed" && <span className="shrink-0 text-[10.5px] text-ok">correct</span>}
                 {st === "wrong" && <XCircle className="size-4 shrink-0 text-bad" />}
@@ -265,7 +300,11 @@ export function QuestionCard({ data, sessionId, immediateFeedback = true, keyboa
                   <Eye className="size-3.5" /> Reveal answer
                 </Button>
               )}
-              {multi && <span className="text-xs text-muted">Select {data.selectCount} options ({selected.length} selected)</span>}
+              {multi && (
+                <span className="text-xs text-muted">
+                  {chooseCount(data.stem) ? `Select ${data.selectCount} options` : "Select the correct answer(s)"} ({selected.length} selected)
+                </span>
+              )}
             </>
           )}
           {submitted && (onNext || nextHref) && (
@@ -301,8 +340,8 @@ export function QuestionCard({ data, sessionId, immediateFeedback = true, keyboa
             <div>
               <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Answer</div>
               {data.gradable && key ? (
-                <div className="text-sm text-fg">
-                  Correct answer: <span className="font-semibold text-ok">{key.join(", ")}</span>
+                <div className="text-sm text-fg" data-testid="answer-key">
+                  {data.verification === "source_key" ? "Source-provided answer (unverified)" : "Correct answer"}: <span className="font-semibold text-ok">{key.join(", ")}</span>
                 </div>
               ) : (
                 <div className="text-sm text-warn">
@@ -378,10 +417,12 @@ function Explanations({ data }: { data: QuestionCardData }) {
   return (
     <div className="mt-4 space-y-3">
       {source.map((e, i) => (
-        <div key={i}>
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Source explanation</div>
-          <p className="prose-q text-[13px] text-fg-2">{e.content}</p>
-        </div>
+        <section key={i} className="rounded-lg border border-line bg-surface-2/40 p-3.5" data-testid="source-explanation">
+          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">Source-provided explanation (third-party)</div>
+          <p className="prose-q break-words text-[13px] text-fg-2">
+            <ExhibitText text={e.content} images={data.images} linkify />
+          </p>
+        </section>
       ))}
       {!source.length && <p className="text-xs text-faint">No source provides an explanation. None has been generated, to avoid presenting unverified reasoning as fact.</p>}
       {community.length > 0 && (

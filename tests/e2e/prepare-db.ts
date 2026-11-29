@@ -1,7 +1,10 @@
+import path from "node:path";
 import { PrismaClient } from "@prisma/client";
+import { importCertBank } from "../../scripts/import-cert";
 import { importBank } from "../../scripts/import-db";
-import { freshDbUrl } from "../integration/helpers";
-import { E2E_DRAFT_MARKER, E2E_DRAFT_VERSION_ID } from "./fixtures";
+import { publishCert } from "../../scripts/publish-cert";
+import { freshDbUrl, ROOT } from "../integration/helpers";
+import { E2E_DRAFT_MARKER, E2E_DRAFT_VERSION_ID, E2E_PDE_VERSION_ID } from "./fixtures";
 
 /**
  * An unpublished draft of the same certification with recognisable content, so the browser tests can prove that
@@ -20,6 +23,8 @@ async function main() {
   const db = new PrismaClient({ datasourceUrl: url });
   await importBank(db, undefined, { writeReport: false, publish: true });
   await seedUnpublishedDraft(db);
+  await importCertBank(db, { cert: "pde", versionId: E2E_PDE_VERSION_ID, label: "2026", bankPath: path.join(ROOT, "data/pde/processed/pde_bank.json"), writeReport: false });
+  await publishCert(db, { versionId: E2E_PDE_VERSION_ID, expectQuestions: 469, actor: "e2e" });
   await db.$disconnect();
   console.log("e2e database ready");
 }

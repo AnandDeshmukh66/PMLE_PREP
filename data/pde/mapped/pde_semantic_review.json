@@ -1,0 +1,1205 @@
+{
+ "generated_by": "scripts/pde/finalize_mappings.py",
+ "reviewer": "Passes 2-4: local review in Cursor (AI-assisted, no external services), not human verification. Low-confidence decisions: approved by the human reviewer.",
+ "passes": {
+  "pass1": "scripts/pde/map_domains.py (algorithmically_suggested candidates)",
+  "pass2": "pde_semantic_review.tsv",
+  "pass3": "pde_mapping_pass3.tsv",
+  "pass4": "pde_mapping_audit.tsv",
+  "human_decisions": "pde_mapping_decisions.tsv"
+ },
+ "pass3_targets": {
+  "4": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "5": [
+   "legacy (renamed_service)"
+  ],
+  "8": [
+   "medium confidence"
+  ],
+  "9": [
+   "medium confidence",
+   "Pass 1 preferred 5.4 by a small margin"
+  ],
+  "10": [
+   "legacy (renamed_service)"
+  ],
+  "13": [
+   "legacy (renamed_service)"
+  ],
+  "15": [
+   "medium confidence"
+  ],
+  "16": [
+   "legacy (renamed_service)"
+  ],
+  "17": [
+   "medium confidence"
+  ],
+  "18": [
+   "Pass 1 preferred 1.2 by a small margin"
+  ],
+  "19": [
+   "medium confidence"
+  ],
+  "20": [
+   "medium confidence",
+   "outside Pass 1 top three (5.2, 2.1, 2.2)"
+  ],
+  "21": [
+   "medium confidence",
+   "Pass 1 preferred 1.2 by a small margin"
+  ],
+  "22": [
+   "medium confidence",
+   "legacy (deprecated_feature)"
+  ],
+  "23": [
+   "Pass 1 preferred 3.1 by a small margin",
+   "legacy (renamed_service)"
+  ],
+  "24": [
+   "medium confidence",
+   "Pass 1 preferred 1.4 by a small margin"
+  ],
+  "25": [
+   "legacy (renamed_service)"
+  ],
+  "28": [
+   "medium confidence",
+   "Pass 1 preferred 5.2 by a small margin"
+  ],
+  "30": [
+   "medium confidence",
+   "Pass 1 preferred 1.2 by a small margin"
+  ],
+  "33": [
+   "medium confidence",
+   "outside Pass 1 top three (2.2, 4.1, 4.3)",
+   "legacy (renamed_service)"
+  ],
+  "34": [
+   "medium confidence",
+   "outside Pass 1 top three (2.2, 3.2, 5.1)",
+   "case study"
+  ],
+  "35": [
+   "case study"
+  ],
+  "36": [
+   "medium confidence",
+   "Pass 1 preferred 5.1 by a small margin",
+   "case study"
+  ],
+  "37": [
+   "medium confidence",
+   "case study"
+  ],
+  "38": [
+   "case study"
+  ],
+  "39": [
+   "medium confidence",
+   "legacy (renamed_service)",
+   "case study"
+  ],
+  "40": [
+   "medium confidence",
+   "legacy (renamed_service)",
+   "case study"
+  ],
+  "41": [
+   "case study"
+  ],
+  "42": [
+   "medium confidence"
+  ],
+  "43": [
+   "medium confidence",
+   "outside Pass 1 top three (5.1, 3.2, 2.2)"
+  ],
+  "44": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "45": [
+   "Pass 1 preferred 2.2 by a small margin",
+   "legacy (possibly_outdated)"
+  ],
+  "46": [
+   "medium confidence",
+   "outside Pass 1 top three (5.1, 2.2, 5.5)",
+   "legacy (renamed_service)"
+  ],
+  "47": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "49": [
+   "medium confidence"
+  ],
+  "53": [
+   "legacy (possibly_outdated)"
+  ],
+  "54": [
+   "medium confidence",
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "55": [
+   "medium confidence",
+   "legacy (possibly_outdated)"
+  ],
+  "56": [
+   "medium confidence",
+   "Pass 1 preferred 5.2 by a small margin",
+   "legacy (possibly_outdated)"
+  ],
+  "58": [
+   "Pass 1 preferred 5.2 by a small margin"
+  ],
+  "59": [
+   "legacy (renamed_service)"
+  ],
+  "65": [
+   "legacy (possibly_outdated)"
+  ],
+  "67": [
+   "medium confidence"
+  ],
+  "68": [
+   "medium confidence",
+   "Pass 1 preferred 5.4 by a small margin",
+   "legacy (renamed_service)"
+  ],
+  "69": [
+   "medium confidence"
+  ],
+  "70": [
+   "medium confidence"
+  ],
+  "71": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "72": [
+   "medium confidence",
+   "outside Pass 1 top three (5.1, 3.1, 2.2)"
+  ],
+  "74": [
+   "legacy (renamed_service)"
+  ],
+  "78": [
+   "low confidence",
+   "Pass 1 preferred 5.5 by a small margin"
+  ],
+  "79": [
+   "medium confidence",
+   "Pass 1 preferred 1.3 by a small margin"
+  ],
+  "80": [
+   "legacy (renamed_service)",
+   "case study"
+  ],
+  "81": [
+   "medium confidence",
+   "case study"
+  ],
+  "82": [
+   "case study"
+  ],
+  "83": [
+   "case study"
+  ],
+  "84": [
+   "Pass 1 preferred 2.2 by a small margin"
+  ],
+  "85": [
+   "legacy (deprecated_feature)"
+  ],
+  "86": [
+   "medium confidence"
+  ],
+  "87": [
+   "medium confidence",
+   "outside Pass 1 top three (5.1, 2.2, 1.4)"
+  ],
+  "90": [
+   "legacy (renamed_service)"
+  ],
+  "93": [
+   "medium confidence"
+  ],
+  "96": [
+   "medium confidence",
+   "outside Pass 1 top three (5.1, 4.3, 4.1)"
+  ],
+  "97": [
+   "legacy (possibly_outdated)"
+  ],
+  "98": [
+   "medium confidence"
+  ],
+  "100": [
+   "Pass 1 preferred 5.2 by a small margin"
+  ],
+  "102": [
+   "medium confidence",
+   "Pass 1 preferred 5.2 by a small margin"
+  ],
+  "104": [
+   "Pass 1 preferred 1.2 by a small margin",
+   "legacy (possibly_outdated)"
+  ],
+  "106": [
+   "legacy (renamed_service)"
+  ],
+  "108": [
+   "Pass 1 preferred 2.3 by a small margin",
+   "legacy (renamed_service)"
+  ],
+  "110": [
+   "Pass 1 preferred 5.5 by a small margin"
+  ],
+  "111": [
+   "Pass 1 preferred 5.1 by a small margin",
+   "legacy (deprecated_feature)"
+  ],
+  "112": [
+   "medium confidence",
+   "Pass 1 preferred 5.1 by a small margin"
+  ],
+  "113": [
+   "low confidence",
+   "legacy (renamed_service)"
+  ],
+  "114": [
+   "legacy (possibly_outdated)"
+  ],
+  "120": [
+   "legacy (renamed_service)"
+  ],
+  "121": [
+   "medium confidence"
+  ],
+  "122": [
+   "medium confidence",
+   "legacy (deprecated_feature)"
+  ],
+  "124": [
+   "medium confidence",
+   "Pass 1 preferred 5.5 by a small margin"
+  ],
+  "125": [
+   "Pass 1 preferred 3.2 by a small margin"
+  ],
+  "126": [
+   "legacy (renamed_service)"
+  ],
+  "127": [
+   "medium confidence"
+  ],
+  "129": [
+   "medium confidence",
+   "outside Pass 1 top three (3.1, 1.2, 5.4)"
+  ],
+  "134": [
+   "medium confidence"
+  ],
+  "137": [
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "139": [
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "141": [
+   "Pass 1 preferred 5.4 by a small margin",
+   "legacy (renamed_service)"
+  ],
+  "145": [
+   "Pass 1 preferred 2.2 by a small margin",
+   "legacy (possibly_outdated)"
+  ],
+  "146": [
+   "medium confidence",
+   "Pass 1 preferred 2.2 by a small margin"
+  ],
+  "148": [
+   "legacy (deprecated_feature)"
+  ],
+  "149": [
+   "Pass 1 preferred 3.2 by a small margin"
+  ],
+  "150": [
+   "medium confidence"
+  ],
+  "152": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "155": [
+   "medium confidence",
+   "Pass 1 preferred 4.3 by a small margin"
+  ],
+  "158": [
+   "medium confidence",
+   "Pass 1 preferred 5.1 by a small margin"
+  ],
+  "159": [
+   "legacy (renamed_service)"
+  ],
+  "160": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "169": [
+   "Pass 1 preferred 1.2 by a small margin"
+  ],
+  "170": [
+   "outside Pass 1 top three (2.2, 4.3, 5.4)"
+  ],
+  "174": [
+   "low confidence",
+   "Pass 1 preferred 5.4 by a small margin"
+  ],
+  "176": [
+   "medium confidence",
+   "outside Pass 1 top three (1.1, 5.4, 2.2)"
+  ],
+  "177": [
+   "medium confidence",
+   "Pass 1 preferred 3.2 by a small margin"
+  ],
+  "178": [
+   "medium confidence"
+  ],
+  "181": [
+   "low confidence",
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "184": [
+   "medium confidence",
+   "Pass 1 preferred 1.3 by a small margin"
+  ],
+  "186": [
+   "medium confidence",
+   "legacy (possibly_outdated)"
+  ],
+  "188": [
+   "Pass 1 preferred 5.5 by a small margin"
+  ],
+  "192": [
+   "low confidence"
+  ],
+  "194": [
+   "medium confidence"
+  ],
+  "195": [
+   "medium confidence"
+  ],
+  "199": [
+   "legacy (renamed_service)"
+  ],
+  "200": [
+   "medium confidence"
+  ],
+  "203": [
+   "medium confidence"
+  ],
+  "204": [
+   "medium confidence"
+  ],
+  "205": [
+   "medium confidence"
+  ],
+  "206": [
+   "medium confidence"
+  ],
+  "213": [
+   "Pass 1 preferred 4.1 by a small margin"
+  ],
+  "217": [
+   "legacy (deprecated_feature)"
+  ],
+  "220": [
+   "Pass 1 preferred 2.1 by a small margin"
+  ],
+  "222": [
+   "legacy (possibly_outdated)"
+  ],
+  "225": [
+   "Pass 1 preferred 2.2 by a small margin"
+  ],
+  "228": [
+   "Pass 1 preferred 2.2 by a small margin"
+  ],
+  "234": [
+   "Pass 1 preferred 5.1 by a small margin"
+  ],
+  "248": [
+   "medium confidence",
+   "outside Pass 1 top three (5.1, 5.2, 3.2)"
+  ],
+  "254": [
+   "medium confidence"
+  ],
+  "258": [
+   "medium confidence"
+  ],
+  "259": [
+   "legacy (possibly_outdated)"
+  ],
+  "263": [
+   "Pass 1 preferred 4.1 by a small margin"
+  ],
+  "269": [
+   "legacy (deprecated_feature)"
+  ],
+  "272": [
+   "legacy (deprecated_feature)"
+  ],
+  "273": [
+   "Pass 1 preferred 5.2 by a small margin"
+  ],
+  "275": [
+   "Pass 1 preferred 2.2 by a small margin"
+  ],
+  "279": [
+   "Pass 1 preferred 4.3 by a small margin"
+  ],
+  "281": [
+   "medium confidence"
+  ],
+  "288": [
+   "legacy (possibly_outdated)"
+  ],
+  "289": [
+   "Pass 1 preferred 3.2 by a small margin"
+  ],
+  "292": [
+   "outside Pass 1 top three (3.1, 1.4, 5.5)"
+  ],
+  "294": [
+   "medium confidence",
+   "outside Pass 1 top three (4.3, 3.1, 1.1)"
+  ],
+  "297": [
+   "legacy (deprecated_feature)"
+  ],
+  "300": [
+   "Pass 1 preferred 5.1 by a small margin"
+  ],
+  "302": [
+   "medium confidence",
+   "outside Pass 1 top three (5.2, 5.4, 5.1)"
+  ],
+  "317": [
+   "medium confidence"
+  ],
+  "322": [
+   "medium confidence"
+  ],
+  "328": [
+   "Pass 1 preferred 3.3 by a small margin"
+  ],
+  "335": [
+   "Pass 1 preferred 5.2 by a small margin"
+  ],
+  "343": [
+   "medium confidence"
+  ],
+  "352": [
+   "medium confidence"
+  ],
+  "353": [
+   "medium confidence",
+   "outside Pass 1 top three (2.2, 1.4, 3.2)"
+  ],
+  "354": [
+   "medium confidence"
+  ],
+  "356": [
+   "medium confidence",
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "357": [
+   "low confidence",
+   "outside Pass 1 top three (5.4, 1.1, 4.2)",
+   "legacy (possibly_outdated)"
+  ],
+  "359": [
+   "medium confidence"
+  ],
+  "360": [
+   "Pass 1 preferred 1.1 by a small margin"
+  ],
+  "362": [
+   "medium confidence"
+  ],
+  "363": [
+   "medium confidence",
+   "outside Pass 1 top three (3.2, 1.3, 2.1)"
+  ],
+  "366": [
+   "medium confidence"
+  ],
+  "367": [
+   "low confidence",
+   "legacy (renamed_service)"
+  ],
+  "368": [
+   "low confidence",
+   "legacy (renamed_service)"
+  ],
+  "369": [
+   "low confidence"
+  ],
+  "370": [
+   "medium confidence"
+  ],
+  "371": [
+   "low confidence",
+   "legacy (renamed_service)"
+  ],
+  "372": [
+   "medium confidence"
+  ],
+  "373": [
+   "medium confidence"
+  ],
+  "374": [
+   "medium confidence"
+  ],
+  "375": [
+   "medium confidence"
+  ],
+  "376": [
+   "medium confidence"
+  ],
+  "377": [
+   "medium confidence",
+   "outside Pass 1 top three (1.1, 2.3, 4.1)"
+  ],
+  "378": [
+   "medium confidence"
+  ],
+  "380": [
+   "medium confidence"
+  ],
+  "382": [
+   "medium confidence"
+  ],
+  "385": [
+   "low confidence"
+  ],
+  "386": [
+   "low confidence"
+  ],
+  "387": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "388": [
+   "medium confidence"
+  ],
+  "389": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "391": [
+   "medium confidence"
+  ],
+  "392": [
+   "medium confidence",
+   "legacy (renamed_service)"
+  ],
+  "393": [
+   "medium confidence"
+  ],
+  "394": [
+   "low confidence"
+  ],
+  "396": [
+   "medium confidence"
+  ],
+  "397": [
+   "medium confidence",
+   "Pass 1 preferred 5.4 by a small margin"
+  ],
+  "398": [
+   "medium confidence"
+  ],
+  "399": [
+   "low confidence"
+  ],
+  "400": [
+   "medium confidence",
+   "Pass 1 preferred 3.1 by a small margin",
+   "legacy (renamed_service)"
+  ],
+  "402": [
+   "low confidence",
+   "Pass 1 preferred 5.1 by a small margin"
+  ],
+  "403": [
+   "low confidence"
+  ],
+  "404": [
+   "medium confidence"
+  ],
+  "405": [
+   "low confidence"
+  ],
+  "406": [
+   "medium confidence"
+  ],
+  "407": [
+   "low confidence"
+  ],
+  "408": [
+   "low confidence",
+   "Pass 1 preferred 5.1 by a small margin"
+  ],
+  "409": [
+   "low confidence"
+  ],
+  "410": [
+   "low confidence",
+   "outside Pass 1 top three (5.1, 1.4, 2.2)"
+  ],
+  "411": [
+   "low confidence"
+  ],
+  "413": [
+   "medium confidence",
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "414": [
+   "medium confidence"
+  ],
+  "416": [
+   "medium confidence"
+  ],
+  "421": [
+   "medium confidence"
+  ],
+  "422": [
+   "medium confidence"
+  ],
+  "423": [
+   "medium confidence"
+  ],
+  "425": [
+   "medium confidence"
+  ],
+  "426": [
+   "low confidence"
+  ],
+  "427": [
+   "medium confidence"
+  ],
+  "428": [
+   "medium confidence"
+  ],
+  "431": [
+   "Pass 1 preferred 1.1 by a small margin"
+  ],
+  "436": [
+   "medium confidence"
+  ],
+  "438": [
+   "Pass 1 preferred 1.4 by a small margin"
+  ],
+  "446": [
+   "medium confidence"
+  ],
+  "460": [
+   "Pass 1 preferred 3.1 by a small margin"
+  ],
+  "463": [
+   "legacy (possibly_outdated)"
+  ],
+  "467": [
+   "Pass 1 preferred 2.1 by a small margin"
+  ],
+  "468": [
+   "Pass 1 preferred 5.2 by a small margin"
+  ]
+ },
+ "audit_seed": 20261126,
+ "audit_sample": [
+  {
+   "qnum": 52,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "Least-privilege service account for an automated pipeline: IAM."
+  },
+  {
+   "qnum": 76,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "An auditable access record through Data Access logs satisfies a regulatory mandate."
+  },
+  {
+   "qnum": 77,
+   "domain": 4,
+   "verdict": "agree",
+   "note": "Subsampling training data to shorten training is preparation for model training."
+  },
+  {
+   "qnum": 92,
+   "domain": 3,
+   "verdict": "agree",
+   "note": "Cloud SQL for a cost-sensitive 2 TB relational database without refactoring is a storage-service choice."
+  },
+  {
+   "qnum": 130,
+   "domain": 5,
+   "verdict": "agree",
+   "note": "A DML quota error resolved by loading a staging table and merging: troubleshooting quotas."
+  },
+  {
+   "qnum": 172,
+   "domain": 2,
+   "verdict": "agree",
+   "note": "Sliding windows with a 30-second duration and a 5-second period are streaming windowing."
+  },
+  {
+   "qnum": 180,
+   "domain": 3,
+   "verdict": "agree",
+   "note": "Nesting author fields instead of joining tables is a normalisation decision."
+  },
+  {
+   "qnum": 208,
+   "domain": 3,
+   "verdict": "agree",
+   "note": "Bigtable for live partial results and BigQuery for the exact final count is a storage-service choice by access pattern."
+  },
+  {
+   "qnum": 212,
+   "domain": 2,
+   "verdict": "agree",
+   "note": "Firewall rules for Dataflow worker ports by network tag are networking fundamentals."
+  },
+  {
+   "qnum": 218,
+   "domain": 5,
+   "verdict": "agree",
+   "note": "Rebuilding read-replica capacity after promoting a Cloud SQL replica is replication and failover."
+  },
+  {
+   "qnum": 223,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "Dataform assertions for uniqueness and null checks are data validation."
+  },
+  {
+   "qnum": 230,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "Moving Hadoop to Dataproc and Airflow to Composer with minimal change is migration planning."
+  },
+  {
+   "qnum": 231,
+   "domain": 2,
+   "verdict": "disagree",
+   "note": "The question is resolving failing tasks from worker memory pressure and pod evictions seen on the monitoring dashboard; the decision is troubleshooting and resource sizing, not authoring orchestration."
+  },
+  {
+   "qnum": 247,
+   "domain": 3,
+   "verdict": "agree",
+   "note": "Dataplex lakes per domain and zones per team decentralise ownership: a federated governance model."
+  },
+  {
+   "qnum": 260,
+   "domain": 5,
+   "verdict": "agree",
+   "note": "Separate reservations and editions for SLA and ad hoc projects are capacity management."
+  },
+  {
+   "qnum": 267,
+   "domain": 3,
+   "verdict": "agree",
+   "note": "Nesting line items inside header rows for a tightly coupled relationship is a normalisation decision."
+  },
+  {
+   "qnum": 274,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "Moving a table to CMEK from a central KMS project is encryption and key management."
+  },
+  {
+   "qnum": 301,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "Dataform for SQL-as-code ELT is named in 1.2's data-preparation consideration."
+  },
+  {
+   "qnum": 310,
+   "domain": 4,
+   "verdict": "agree",
+   "note": "A materialized view for repeated filtered aggregations is a BigQuery BI feature."
+  },
+  {
+   "qnum": 313,
+   "domain": 5,
+   "verdict": "agree",
+   "note": "Dataproc Serverless instead of a cluster for a migrated batch job is a persistent versus job-based cluster decision."
+  },
+  {
+   "qnum": 329,
+   "domain": 3,
+   "verdict": "agree",
+   "note": "Lifecycle rules to Archive class and deletion after seven years are data lifecycle management."
+  },
+  {
+   "qnum": 341,
+   "domain": 2,
+   "verdict": "agree",
+   "note": "A scheduled incremental transfer from an on-premises MySQL database integrates a new source."
+  },
+  {
+   "qnum": 346,
+   "domain": 4,
+   "verdict": "agree",
+   "note": "A materialized view for repeated aggregations is a BigQuery BI feature; cost is the motivation."
+  },
+  {
+   "qnum": 365,
+   "domain": 4,
+   "verdict": "agree",
+   "note": "Train and test splits for generalisation are preparation for model training."
+  },
+  {
+   "qnum": 401,
+   "domain": 5,
+   "verdict": "agree",
+   "note": "Preemptible workers in Dataproc are a cost lever; the question tests their rules."
+  },
+  {
+   "qnum": 430,
+   "domain": 2,
+   "verdict": "agree",
+   "note": "ParDo validation, RunInference sentiment enrichment and dead-letter routing are streaming transformations with AI enrichment."
+  },
+  {
+   "qnum": 433,
+   "domain": 1,
+   "verdict": "agree",
+   "note": "Dataplex Universal Catalog for lake discovery and quality checks is cataloguing and discovery."
+  },
+  {
+   "qnum": 439,
+   "domain": 2,
+   "verdict": "agree",
+   "note": "Workflows for lightweight sequential orchestration across services is job orchestration."
+  },
+  {
+   "qnum": 444,
+   "domain": 4,
+   "verdict": "agree",
+   "note": "Materialized views for Looker Studio dashboards are a BigQuery BI feature."
+  },
+  {
+   "qnum": 453,
+   "domain": 4,
+   "verdict": "agree",
+   "note": "The TRANSFORM clause applies features consistently at training and prediction in BigQuery ML."
+  }
+ ],
+ "changes": [
+  {
+   "qnum": 69,
+   "from": "1.4.2",
+   "to": "2.2.5",
+   "note": "Ingesting YouTube channel reports is not a migration; the BigQuery Data Transfer Service is used to integrate a new SaaS data source."
+  },
+  {
+   "qnum": 87,
+   "from": "3.1.3",
+   "to": "5.1.2+3.1",
+   "note": "The question is sizing Dataproc cluster resources (SSD and larger disks on preemptible workers) for a shuffle-heavy job under a cost limit, which is resource provisioning for the workload rather than storage-service selection."
+  },
+  {
+   "qnum": 152,
+   "from": "4.2.1",
+   "to": "3.1.2+4.2",
+   "note": "The question asks which product stores 40 TB of multi-source, GeoJSON telemetry for both model training and a dashboard, so the decision is the storage service, with ML preparation secondary."
+  },
+  {
+   "qnum": 231,
+   "from": "2.3.1",
+   "to": "5.4.3+2.3,5.1",
+   "note": "The question is resolving failing tasks from worker memory pressure and pod evictions seen on the monitoring dashboard; the decision is troubleshooting and resource sizing, not authoring orchestration."
+  }
+ ],
+ "decisions": [
+  {
+   "qnum": 22,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "fallback",
+   "rationale": "The data scientist needs a cloud environment to build labelled machine-learning datasets from Cloud Storage and Cassandra data; the nearest consideration is \"Preparing data for feature engineering, training and serving machine learning models\". 4.2 is a fallback only: providing a notebook environment (Cloud Datalab, retired) is outside the current guide's direct scope.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 78,
+   "decision": "keep",
+   "previous": "2.2.2",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "Choosing a Hadoop-ecosystem tool (Pig) for a checkpointed, splitting ETL job is \"Identifying the services (... Hadoop ecosystem ...)\". Pass 1's lead for 5.5 came only from the keyword \"checkpoint\". Dated tool choice, so confidence stays low.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 113,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "fallback",
+   "rationale": "Choosing Dialogflow Enterprise Edition to interpret voice commands is a pre-built conversational-AI service choice. 4.2 is a fallback only: conversational AI is outside the current guide's direct scope. Pass 1's lead for 5.3 came only from \"Enterprise Edition\".",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 174,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "fallback",
+   "rationale": "Deciding which Dialogflow chatbot intents to automate first is conversational-AI design. 4.2 is a fallback only: the question is outside the current guide's direct scope, and Pass 1 found no meaningful match.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 181,
+   "decision": "change",
+   "previous": "2.1.2",
+   "final": "2.2.3",
+   "scope": "direct",
+   "rationale": "The options are Dataflow or Beam implementation choices for calling an external GUID service over HTTP inside the pipeline (an HTTP call per element, an object in DoFn startBundle, batching requests), which is building the pipeline: \"Transformations: ... Processing logic\". Planning the transformation logic (2.1) and the load placed on the service (5.1) stay secondary.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 192,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "fallback",
+   "rationale": "Implementing a low-code text and voice chatbot with Dialogflow intents is conversational AI. 4.2 is a fallback only: the question is outside the current guide's direct scope.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 357,
+   "decision": "keep",
+   "previous": "3.2.1",
+   "final": "3.2.1",
+   "scope": "dated",
+   "rationale": "Distinguishing legacy SQL from Standard SQL in BigQuery is a query-dialect detail of the data warehouse; 3.2 is the nearest objective. Outdated context: legacy SQL is BigQuery's legacy dialect (Standard SQL is now GoogleSQL), so the question tests dated BigQuery knowledge.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 367,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "retired",
+   "rationale": "The CUSTOM scale tier of Cloud ML Engine is a retired product detail (Cloud ML Engine is now Vertex AI); 4.2 is the nearest objective and the legacy status is retained.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 368,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "retired",
+   "rationale": "The software libraries supported by Cloud ML Engine are a retired product detail (Cloud ML Engine is now Vertex AI); 4.2 is the nearest objective and the legacy status is retained.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 369,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "direct",
+   "rationale": "Choosing a TensorFlow feature column for a categorical column whose values are not all known (categorical_column_with_hash_bucket) is feature preparation for model training: \"Preparing data for feature engineering, training and serving machine learning models\". It is an API detail, so confidence stays low.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 371,
+   "decision": "keep",
+   "previous": "4.2.1",
+   "final": "4.2.1",
+   "scope": "retired",
+   "rationale": "Local training with the gcloud ml-engine CLI is a retired product detail (Cloud ML Engine is now Vertex AI); 4.2 is the nearest objective and the legacy status is retained.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 385,
+   "decision": "change",
+   "previous": "2.3.2",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "Knowing which Dataflow SDK class runs a pipeline locally (DirectPipelineRunner, now DirectRunner in Apache Beam) is service knowledge for building pipelines: \"Identifying the services (e.g., Dataflow, Apache Beam ...)\". Local runs support testing, so 2.3 CI/CD stays secondary.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 386,
+   "decision": "keep",
+   "previous": "2.2.2",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "The Dataflow SDKs becoming Apache Beam is service knowledge under \"Identifying the services (e.g., Dataflow, Apache Beam ...)\". A historical fact, so confidence stays low.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 394,
+   "decision": "keep",
+   "previous": "2.2.2",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "Statements about what a Dataflow pipeline is (a set of operations, a data processing job, a directed graph of steps) test the Beam pipeline model under \"Identifying the services (e.g., Dataflow, Apache Beam ...)\". Pass 1's lead for 4.3 came only from the word \"share\" in option D.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 399,
+   "decision": "change",
+   "previous": "5.1.3",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "The required parameters of the Dataproc projects.regions.clusters.create call are Dataproc service knowledge: \"Identifying the services (e.g., ... Dataproc ...)\". The question is not about choosing persistent or job-based clusters, so 5.1 stays secondary only.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 402,
+   "decision": "keep",
+   "previous": "2.1.3",
+   "final": "2.1.3",
+   "scope": "direct",
+   "rationale": "Reaching the YARN web interface through a SOCKS proxy is \"Networking fundamentals\". Pass 1's lead for 5.1 came only from \"Dataproc cluster\".",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 403,
+   "decision": "keep",
+   "previous": "2.2.2",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "Dataproc as a managed Apache Hadoop and Apache Spark service is a product definition under \"Identifying the services (e.g., ... Dataproc, Apache Spark, Hadoop ecosystem ...)\".",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 405,
+   "decision": "change",
+   "previous": "5.1.3",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "The --properties format (file_prefix:property=value) for updating cluster configuration files is Dataproc service knowledge: \"Identifying the services (e.g., ... Dataproc ...)\". It is not a persistent or job-based cluster decision, so 5.1 stays secondary only.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 407,
+   "decision": "keep",
+   "previous": "5.1.1",
+   "final": "5.1.1",
+   "scope": "dated",
+   "rationale": "Dataproc charging only for what is used relates to \"Minimizing costs per required business need for data\". Outdated context: the keyed minute-by-minute billing is a dated pricing detail (Dataproc is now billed per second), so the question tests dated pricing knowledge.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 408,
+   "decision": "keep",
+   "previous": "2.2.2",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "Where the YARN ResourceManager and HDFS NameNode interfaces run (the master node) is Dataproc architecture knowledge under \"Identifying the services (e.g., ... Dataproc ...)\". Pass 1's lead for 5.1 came only from \"Dataproc cluster\".",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 409,
+   "decision": "change",
+   "previous": "5.1.3",
+   "final": "2.2.2",
+   "scope": "direct",
+   "rationale": "Ways to customise the software on Dataproc cluster instances (initialization actions, cluster properties, changes on the master node) are Dataproc service knowledge: \"Identifying the services (e.g., ... Dataproc ...)\". It is not a persistent or job-based cluster decision, so 5.1 stays secondary only.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 410,
+   "decision": "keep",
+   "previous": "2.1.3",
+   "final": "2.1.3",
+   "scope": "direct",
+   "rationale": "Securing browser traffic to Dataproc web interfaces with an SSH tunnel is \"Networking fundamentals\".",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 411,
+   "decision": "keep",
+   "previous": "3.1.2",
+   "final": "3.1.2",
+   "scope": "direct",
+   "rationale": "Bigtable routing client requests through a front-end server is Bigtable architecture knowledge, nearest to \"Choosing managed services (e.g., ... Bigtable ...)\". An architecture detail, so confidence stays low.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  },
+  {
+   "qnum": 426,
+   "decision": "keep",
+   "previous": "3.1.2",
+   "final": "3.1.2",
+   "scope": "direct",
+   "rationale": "The HBase shell as the command-line tool for Bigtable administration is Bigtable service knowledge under \"Choosing managed services (e.g., ... Bigtable ...)\". A tooling detail, so confidence stays low.",
+   "approved_by": "human reviewer",
+   "approved_at": "2026-11-28",
+   "source": "pde_mapping_decisions.tsv"
+  }
+ ]
+}

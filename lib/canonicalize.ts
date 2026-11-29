@@ -1,12 +1,13 @@
 import type { Prisma, PrismaClient, SourceOccurrence } from "@prisma/client";
 import { bulkUpdate, chunks, type ColumnType } from "./bulk";
 import { parseJson, sortedLabels } from "./json";
+import { chooseCount } from "./select-instruction";
 import { mapOptionLabels } from "./similarity";
-import { computeVerification, type ClaimInput } from "./verification";
+import { computeVerification, DISSENT_KINDS, type ClaimInput } from "./verification";
 
 type Tx = Prisma.TransactionClient;
 type Option = { label: string; text: string };
-type RawClaim = { kind: string; labels: string[]; percent?: number; distribution?: { labels: string[]; percent: number }[]; incomplete?: boolean };
+type RawClaim = { kind: string; labels: string[]; percent?: number; distribution?: { labels: string[]; percent: number }[]; incomplete?: boolean; duplicate_of?: number };
 type Classification = {
   status?: string;
   primary_objective?: string | null;
@@ -163,7 +164,8 @@ export async function rebuildCanonicalContents(tx: Tx, versionId: string, items:
         const distribution = c.distribution?.map((d) => ({ labels: sortedLabels(d.labels.map((l) => map[l] ?? "?")), percent: d.percent })) ?? null;
         claimRows.push({
           versionId,
-          claimKey: `${m.sourceKey}:${c.kind}`,
+          // One duplicate_key claim per conflicting partner copy, so the partner is part of the key.
+          claimKey: c.duplicate_of !== undefined ? `${m.sourceKey}:${c.kind}:${c.duplicate_of}` : `${m.sourceKey}:${c.kind}`,
           questionId: canonicalId,
           sourceKey: m.sourceKey,
           kind: c.kind,
@@ -189,9 +191,8 @@ export async function rebuildCanonicalContents(tx: Tx, versionId: string, items:
       );
     }
 
-    const keyLens = claimInputs.filter((c) => !c.incomplete && c.kind !== "community_vote").map((c) => c.labels.length);
-    const choose = /\(choose (two|three|2|3)\.?\)/i.exec(primary.stem);
-    const chooseN = choose ? ({ two: 2, "2": 2, three: 3, "3": 3 } as Record<string, number>)[choose[1].toLowerCase()] : 0;
+    const keyLens = claimInputs.filter((c) => !c.incomplete && c.kind !== "community_vote" && !DISSENT_KINDS.has(c.kind)).map((c) => c.labels.length);
+    const chooseN = chooseCount(primary.stem);
     const selectCount = Math.max(1, chooseN, ...(v.correct ? [v.correct.length] : []), ...keyLens);
 
     const cls = parseJson<Classification>(primary.classification, {});

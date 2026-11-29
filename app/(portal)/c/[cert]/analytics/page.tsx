@@ -19,7 +19,7 @@ export default async function AnalyticsPage({ params }: { params: Promise<{ cert
 
   return (
     <div className="animate-in">
-      <PageHeader title="Analytics" description="All metrics use the same definitions everywhere: accuracy counts graded answers only (verified keys); unverified answers are recorded but never scored." />
+      <PageHeader title="Analytics" description="All metrics use the same definitions everywhere: accuracy counts graded answers only (questions with an uncontested answer key); contested, conflicting or missing answers are recorded but never scored." />
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {[
           { l: "Attempted", v: `${a.agg.attempted}/${a.agg.total}`, h: pct(a.agg.attempted / Math.max(1, a.agg.total)) + " of the bank" },
@@ -34,6 +34,11 @@ export default async function AnalyticsPage({ params }: { params: Promise<{ cert
           </Card>
         ))}
       </div>
+      {a.keyProvenance.unverifiedSource > 0 && (
+        <p className="-mt-2 mb-5 text-xs text-muted" data-testid="unverified-key-note">
+          {a.keyProvenance.unverifiedSource} of your {a.keyProvenance.graded} graded attempts were scored against a key provided by a single third-party source (shown as “Source key (unverified)”). It is not independently verified or endorsed by the exam provider, so treat those scores as indicative.
+        </p>
+      )}
 
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         <Card>

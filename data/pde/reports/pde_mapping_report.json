@@ -1,0 +1,79 @@
+{
+ "questions": 469,
+ "mapped": 469,
+ "unresolved": 0,
+ "provenance": {
+  "ai_semantic_review": 228,
+  "ai_targeted_review": 241
+ },
+ "confidence": {
+  "high": 331,
+  "medium": 114,
+  "low": 24
+ },
+ "domains": {
+  "1": 96,
+  "2": 115,
+  "3": 99,
+  "4": 89,
+  "5": 70
+ },
+ "objectives": {
+  "1.1": 44,
+  "1.2": 21,
+  "1.3": 8,
+  "1.4": 23,
+  "2.1": 14,
+  "2.2": 86,
+  "2.3": 15,
+  "3.1": 52,
+  "3.2": 30,
+  "3.3": 10,
+  "3.4": 7,
+  "4.1": 27,
+  "4.2": 53,
+  "4.3": 9,
+  "5.1": 13,
+  "5.2": 7,
+  "5.3": 7,
+  "5.4": 24,
+  "5.5": 19
+ },
+ "pass1_top1_agreement": 0.746,
+ "pass3_targets": 211,
+ "pass3_changes": 3,
+ "audit": {
+  "1": {
+   "sampled": 7,
+   "agree": 7
+  },
+  "2": {
+   "sampled": 6,
+   "agree": 5
+  },
+  "3": {
+   "sampled": 6,
+   "agree": 6
+  },
+  "4": {
+   "sampled": 6,
+   "agree": 6
+  },
+  "5": {
+   "sampled": 5,
+   "agree": 5
+  }
+ },
+ "bda": 94.9,
+ "human_decisions": {
+  "total": 24,
+  "keep": 19,
+  "change": 5,
+  "by_scope": {
+   "fallback": 4,
+   "direct": 15,
+   "dated": 2,
+   "retired": 3
+  }
+ }
+}

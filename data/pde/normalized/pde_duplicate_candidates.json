@@ -1,0 +1,798 @@
+{
+ "generated_by": "scripts/pde/dedupe_pde.py",
+ "policy": "All candidate pairs are pending; no question is merged or hidden.",
+ "thresholds": {
+  "stem_ratio": 88,
+  "option_similarity": 80,
+  "cosine": 0.85
+ },
+ "case_study_groups": {
+  "Flowlogistic": [
+   34,
+   35,
+   36,
+   37,
+   83
+  ],
+  "MJTelco": [
+   38,
+   39,
+   40,
+   41,
+   80,
+   81,
+   82
+  ]
+ },
+ "pairs": [
+  {
+   "a": "pdf:120",
+   "b": "pdf:464",
+   "stage": "fuzzy",
+   "score": 96.6,
+   "stem_ratio": 93.2,
+   "option_sim": 100.0,
+   "cosine": 0.964,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (93) and options (100), cosine 0.96. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:166",
+   "b": "pdf:209",
+   "stage": "fuzzy",
+   "score": 95.1,
+   "stem_ratio": 90.2,
+   "option_sim": 100.0,
+   "cosine": 0.92,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (90) and options (100), cosine 0.92. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:211",
+   "b": "pdf:318",
+   "stage": "fuzzy",
+   "score": 99.4,
+   "stem_ratio": 98.8,
+   "option_sim": 100.0,
+   "cosine": 0.977,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 0.98. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:215",
+   "b": "pdf:458",
+   "stage": "fuzzy",
+   "score": 98.8,
+   "stem_ratio": 99.5,
+   "option_sim": 98.1,
+   "cosine": 0.945,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (100) and options (98), cosine 0.95. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:220",
+   "b": "pdf:467",
+   "stage": "fuzzy",
+   "score": 99.6,
+   "stem_ratio": 99.2,
+   "option_sim": 100.0,
+   "cosine": 0.992,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 0.99. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:222",
+   "b": "pdf:463",
+   "stage": "fuzzy",
+   "score": 99.9,
+   "stem_ratio": 99.7,
+   "option_sim": 100.0,
+   "cosine": 0.986,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (100) and options (100), cosine 0.99. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:232",
+   "b": "pdf:462",
+   "stage": "fuzzy",
+   "score": 99.4,
+   "stem_ratio": 99.4,
+   "option_sim": 99.3,
+   "cosine": 0.946,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "C"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (99), cosine 0.95. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:237",
+   "b": "pdf:461",
+   "stage": "fuzzy",
+   "score": 99.7,
+   "stem_ratio": 99.4,
+   "option_sim": 100.0,
+   "cosine": 0.984,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 0.98. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:245",
+   "b": "pdf:460",
+   "stage": "fuzzy",
+   "score": 99.6,
+   "stem_ratio": 99.1,
+   "option_sim": 100.0,
+   "cosine": 0.944,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 0.94; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:246",
+   "b": "pdf:459",
+   "stage": "fuzzy",
+   "score": 99.8,
+   "stem_ratio": 99.7,
+   "option_sim": 100.0,
+   "cosine": 0.977,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (100) and options (100), cosine 0.98. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:249",
+   "b": "pdf:457",
+   "stage": "fuzzy",
+   "score": 99.7,
+   "stem_ratio": 99.5,
+   "option_sim": 100.0,
+   "cosine": 0.999,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 1.00. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:285",
+   "b": "pdf:465",
+   "stage": "fuzzy",
+   "score": 99.7,
+   "stem_ratio": 99.5,
+   "option_sim": 100.0,
+   "cosine": 0.992,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 0.99. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:304",
+   "b": "pdf:466",
+   "stage": "fuzzy",
+   "score": 99.9,
+   "stem_ratio": 99.8,
+   "option_sim": 100.0,
+   "cosine": 0.997,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (100) and options (100), cosine 1.00. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:306",
+   "b": "pdf:319",
+   "stage": "fuzzy",
+   "score": 88.6,
+   "stem_ratio": 77.2,
+   "option_sim": 100.0,
+   "cosine": 0.908,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "C"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (77) and options (100), cosine 0.91. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:320",
+   "b": "pdf:444",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.972,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "A",
+    "C"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:321",
+   "b": "pdf:432",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.986,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:322",
+   "b": "pdf:428",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.978,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:325",
+   "b": "pdf:437",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.987,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:326",
+   "b": "pdf:440",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.956,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "C"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:327",
+   "b": "pdf:429",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.98,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:328",
+   "b": "pdf:438",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.984,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:331",
+   "b": "pdf:447",
+   "stage": "fuzzy",
+   "score": 99.8,
+   "stem_ratio": 99.5,
+   "option_sim": 100.0,
+   "cosine": 0.996,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (100) and options (100), cosine 1.00. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:332",
+   "b": "pdf:448",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.982,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:333",
+   "b": "pdf:430",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.983,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:334",
+   "b": "pdf:439",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.983,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:335",
+   "b": "pdf:468",
+   "stage": "fuzzy",
+   "score": 99.9,
+   "stem_ratio": 99.8,
+   "option_sim": 100.0,
+   "cosine": 0.982,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (100) and options (100), cosine 0.98. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:337",
+   "b": "pdf:443",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.969,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:338",
+   "b": "pdf:449",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 1.0,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:339",
+   "b": "pdf:469",
+   "stage": "fuzzy",
+   "score": 99.5,
+   "stem_ratio": 99.3,
+   "option_sim": 99.8,
+   "cosine": 0.932,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Similar stem (99) and options (100), cosine 0.93. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:340",
+   "b": "pdf:442",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.98,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:340",
+   "b": "pdf:454",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.987,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:342",
+   "b": "pdf:453",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.989,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:342",
+   "b": "pdf:455",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.989,
+   "number_mismatch": [],
+   "answers_agree": false,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set; keyed answers differ. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:346",
+   "b": "pdf:441",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.968,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "B"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:348",
+   "b": "pdf:433",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.981,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:349",
+   "b": "pdf:451",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 1.0,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "D"
+   ],
+   "b_key_as_a": [
+    "D"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:442",
+   "b": "pdf:454",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 0.986,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "B"
+   ],
+   "b_key_as_a": [
+    "C"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  },
+  {
+   "a": "pdf:453",
+   "b": "pdf:455",
+   "stage": "exact",
+   "score": 100.0,
+   "stem_ratio": 100.0,
+   "option_sim": 100.0,
+   "cosine": 1.0,
+   "number_mismatch": [],
+   "answers_agree": true,
+   "a_key_as_b": [
+    "A"
+   ],
+   "b_key_as_a": [
+    "A"
+   ],
+   "decision": "pending",
+   "reason": "Identical normalized stem and option set. Kept as separate questions pending review.",
+   "case_study": null
+  }
+ ],
+ "stats": {
+  "pairs": 38,
+  "exact": 21,
+  "fuzzy": 17,
+  "answers_differ": 8,
+  "questions_in_pairs": 70,
+  "case_study_pairs": 0
+ }
+}

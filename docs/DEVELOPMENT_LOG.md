@@ -15,6 +15,49 @@ Append-only record of **meaningful completed work**. Newest entry first. Do not 
 
 ---
 
+## 2026-11-28: Approved PDE human-review decisions implemented (local only)
+
+- **Feature / change:** Applied the decisions approved from `data/pde/reports/pde_human_review_packet.md`; see [implementation-plans/professional-data-engineer-human-review-implementation.md](implementation-plans/professional-data-engineer-human-review-implementation.md). Production rollout still awaits approval.
+- **What was completed:**
+  - 24 low-confidence mapping decisions in `data/pde/mapped/pde_mapping_decisions.tsv`:
+    - 19 kept;
+    - Q181, Q385, Q399, Q405 and Q409 moved to 2.2;
+    - all 24 stay low confidence and flagged.
+  - Mapping provenance renamed to `ai_semantic_review` and `ai_targeted_review`; the importer refuses banks with the old labels.
+  - All 17 contested questions kept contested, with the approval recorded.
+  - Missing duplicate claims Q340↔Q454 and Q342↔Q455 added (one claim per partner).
+  - Explanation-claim results for Q338, Q342, Q449, Q453 and Q455 recorded with quotes.
+  - The 20 text corrections now carry their approval and evidence basis; the 8 sibling-copy corrections are marked as not independently verified.
+  - Q444's contradictory ❌ marker corrected, with the original explanation preserved.
+  - Neutral "Select the correct answer(s)" instruction for multi-select inferred from the key.
+  - Answer verification and mapping reports rewritten to separate source facts from review conclusions.
+- **Important files / areas:** `scripts/pde/{audit_answers,finalize_mappings,build_bank}.py`, `data/pde/normalized/pde_manual_overrides.json`, `data/pde/mapped/pde_mapping_decisions.tsv`, `lib/canonicalize.ts`, `lib/select-instruction.ts`, `lib/review-queue.ts`, `lib/verification.ts`, `scripts/import-cert.ts`, `components/{question-card,mock-runner}.tsx`.
+- **Implementation notes:** No schema change and no production access. PMLE fingerprint unchanged. Verified with tsc, eslint, next build, Vitest on SQLite (172 passed) and PGlite (169 passed, 3 skipped), Playwright (28 passed), and the weight verifier for PMLE and PDE (both PASS).
+
+## 2026-11-26: Professional Data Engineer prepared as the second certification (local only)
+
+- **Feature / change:** Implemented phases 1–5 of [implementation-plans/professional-data-engineer-integration-plan.md](implementation-plans/professional-data-engineer-integration-plan.md). The production import and publication await approval; see the [pre-production verification report](implementation-plans/professional-data-engineer-preproduction-verification.md).
+- **What was completed:**
+  - Offline Python pipeline (`npm run pde:bank`):
+    - extracts the official guide (5 domains, 19 objectives, weights 22/25/20/15/18) and all 469 CertyIQ questions, with 17 exhibits;
+    - audits the answers (20 auditable text corrections; 17 contested questions);
+    - records 38 pending duplicate candidates without merging any;
+    - maps every question to an objective in four passes, done locally in Cursor;
+    - derives 67 theory concepts;
+    - builds and validates `data/pde/processed/pde_bank.json`.
+  - `scripts/import-cert.ts` (draft-only, idempotent, refuses PMLE, checks the PMLE snapshot before and after) and `scripts/publish-cert.ts` (read-only preflight; publishes only with `--confirm-publish --actor`).
+  - Third-party wording for learners: "Source key (unverified)", "Source-provided answer (unverified)", and "Source-provided explanation (third-party)" with safe links and inline exhibits. Dissent claim kinds make disputed keys contested.
+  - Certification-agnostic fixes:
+    - the practice page's session list is scoped to the current version (it showed the other certification's sessions);
+    - the practice and theory domain filters validate against the version's own domains;
+    - "choose four" detection;
+    - an analytics note on unverified keys.
+- **Important files / areas:** `scripts/pde/`, `data/pde/`, `public/question-assets/pde/`, `scripts/import-cert.ts`, `scripts/publish-cert.ts`, `lib/verification.ts`, `lib/canonicalize.ts`, `lib/review-queue.ts`, `lib/analytics.ts`, `components/question-card.tsx`, `app/(portal)/c/[cert]/{practice,theory,analytics,data-quality}/page.tsx`, `tests/integration/multi-cert-isolation.test.ts`, `tests/e2e/`.
+- **Implementation notes:**
+  - No schema change, no migration, no change to PMLE data, and no production database access.
+  - Verified with tsc, eslint, next build, Vitest on SQLite (167 passed) and on PostgreSQL via PGlite (164 passed, 3 skipped), Playwright e2e (28 passed), and the weight verifier for PMLE and PDE (both PASS).
+  - Deviations from the plan are listed in the pre-production report.
+
 ## 2026-11-24: Removed Data Settings, Add Certification and in-app ingestion
 
 - **Feature / change:** Implemented [implementation-plans/remove-data-settings-and-exam-ingestion.md](implementation-plans/remove-data-settings-and-exam-ingestion.md) ahead of the portal demo.

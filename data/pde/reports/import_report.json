@@ -1,0 +1,485 @@
+{
+ "generated_at": "2026-11-28T18:40:19+00:00",
+ "certification": "pde",
+ "sources": {
+  "pdf": {
+   "name": "CertyIQ PDE Question Bank PDF (Third-Party)",
+   "file": "professional-data-engineer.pdf",
+   "original_file_name": "professional-data-engineer (1).pdf",
+   "sha256": "f1d343d4f9a84ab45cbd4e9973f5e53c5070f1a396bee4b505d746904ac4e1c2",
+   "pages": 430,
+   "pdf_metadata": {
+    "creator": "pdf-lib (https://github.com/Hopding/pdf-lib)",
+    "producer": "pdf-merger-js",
+    "creation_date": "D:20260923222939Z",
+    "mod_date": "D:20260923222939Z"
+   },
+   "publisher_stated": "CertyIQ (third-party; not affiliated with or endorsed by Google)",
+   "declared_count": 469,
+   "extracted": 469,
+   "failed": 0,
+   "missing_question_numbers": [],
+   "missing_answer": 0,
+   "missing_options": 0,
+   "with_images": 11,
+   "exhibits": 17,
+   "multi_select": 31,
+   "explanations": 469
+  },
+  "guide": {
+   "file": "professional_data_engineer_exam_guide_english.pdf",
+   "title": "Official Professional Data Engineer Certification Exam Guide",
+   "effective_date": null,
+   "date_note": "The guide document states no publication or effective date and its PDF metadata carries no creation date. The internal version label '2026' is an organisational label only.",
+   "domains": 5,
+   "objectives": 19,
+   "considerations": 67,
+   "weights": {
+    "1": 22,
+    "2": 25,
+    "3": 20,
+    "4": 15,
+    "5": 18
+   },
+   "weights_sum": 100
+  }
+ },
+ "answers": {
+  "expected_verification": {
+   "source_key": 452,
+   "contested": 17
+  },
+  "corrections": 20,
+  "sibling_copy_corrections": [
+   340,
+   428,
+   430,
+   439,
+   453,
+   454,
+   455,
+   464
+  ],
+  "presentation_corrections": [
+   444
+  ],
+  "contested_questions": [
+   231,
+   245,
+   320,
+   328,
+   338,
+   340,
+   342,
+   413,
+   418,
+   438,
+   442,
+   444,
+   449,
+   453,
+   454,
+   455,
+   460
+  ],
+  "select_instruction_inferred": [
+   320,
+   366,
+   370,
+   374,
+   375,
+   378,
+   379,
+   396,
+   401,
+   415
+  ],
+  "explanation_agreement": {
+   "no_explicit_claim": 126,
+   "agrees": 341,
+   "differs": 2
+  }
+ },
+ "dedup": {
+  "pairs_total": 38,
+  "pending_review_pairs": 38,
+  "auto_confirmed_pairs": 0,
+  "by_stage": {
+   "fuzzy": 17,
+   "exact": 21
+  },
+  "answers_differ": 8,
+  "questions_in_pairs": 70,
+  "note": "All candidate pairs are pending review; every source question stays a separate learner-facing question."
+ },
+ "classification": {
+  "mapped": 469,
+  "unmapped": 0,
+  "low_confidence": 24,
+  "by_objective": {
+   "1.1": 44,
+   "1.2": 21,
+   "1.3": 8,
+   "1.4": 23,
+   "2.1": 14,
+   "2.2": 86,
+   "2.3": 15,
+   "3.1": 52,
+   "3.2": 30,
+   "3.3": 10,
+   "3.4": 7,
+   "4.1": 27,
+   "4.2": 53,
+   "4.3": 9,
+   "5.1": 13,
+   "5.2": 7,
+   "5.3": 7,
+   "5.4": 24,
+   "5.5": 19
+  },
+  "by_domain": {
+   "1": 96,
+   "2": 115,
+   "3": 99,
+   "4": 89,
+   "5": 70
+  },
+  "alignment_bands": {
+   "strong": 331,
+   "moderate": 114,
+   "weak": 24
+  },
+  "provenance": {
+   "ai_semantic_review": 228,
+   "ai_targeted_review": 241
+  },
+  "review_decisions": {
+   "22": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "fallback",
+    "rationale": "The data scientist needs a cloud environment to build labelled machine-learning datasets from Cloud Storage and Cassandra data; the nearest consideration is \"Preparing data for feature engineering, training and serving machine learning models\". 4.2 is a fallback only: providing a notebook environment (Cloud Datalab, retired) is outside the current guide's direct scope.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "78": {
+    "decision": "keep",
+    "previous": "2.2.2",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "Choosing a Hadoop-ecosystem tool (Pig) for a checkpointed, splitting ETL job is \"Identifying the services (... Hadoop ecosystem ...)\". Pass 1's lead for 5.5 came only from the keyword \"checkpoint\". Dated tool choice, so confidence stays low.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "113": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "fallback",
+    "rationale": "Choosing Dialogflow Enterprise Edition to interpret voice commands is a pre-built conversational-AI service choice. 4.2 is a fallback only: conversational AI is outside the current guide's direct scope. Pass 1's lead for 5.3 came only from \"Enterprise Edition\".",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "174": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "fallback",
+    "rationale": "Deciding which Dialogflow chatbot intents to automate first is conversational-AI design. 4.2 is a fallback only: the question is outside the current guide's direct scope, and Pass 1 found no meaningful match.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "181": {
+    "decision": "change",
+    "previous": "2.1.2",
+    "final": "2.2.3",
+    "scope": "direct",
+    "rationale": "The options are Dataflow or Beam implementation choices for calling an external GUID service over HTTP inside the pipeline (an HTTP call per element, an object in DoFn startBundle, batching requests), which is building the pipeline: \"Transformations: ... Processing logic\". Planning the transformation logic (2.1) and the load placed on the service (5.1) stay secondary.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "192": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "fallback",
+    "rationale": "Implementing a low-code text and voice chatbot with Dialogflow intents is conversational AI. 4.2 is a fallback only: the question is outside the current guide's direct scope.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "357": {
+    "decision": "keep",
+    "previous": "3.2.1",
+    "final": "3.2.1",
+    "scope": "dated",
+    "rationale": "Distinguishing legacy SQL from Standard SQL in BigQuery is a query-dialect detail of the data warehouse; 3.2 is the nearest objective. Outdated context: legacy SQL is BigQuery's legacy dialect (Standard SQL is now GoogleSQL), so the question tests dated BigQuery knowledge.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "367": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "retired",
+    "rationale": "The CUSTOM scale tier of Cloud ML Engine is a retired product detail (Cloud ML Engine is now Vertex AI); 4.2 is the nearest objective and the legacy status is retained.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "368": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "retired",
+    "rationale": "The software libraries supported by Cloud ML Engine are a retired product detail (Cloud ML Engine is now Vertex AI); 4.2 is the nearest objective and the legacy status is retained.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "369": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "direct",
+    "rationale": "Choosing a TensorFlow feature column for a categorical column whose values are not all known (categorical_column_with_hash_bucket) is feature preparation for model training: \"Preparing data for feature engineering, training and serving machine learning models\". It is an API detail, so confidence stays low.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "371": {
+    "decision": "keep",
+    "previous": "4.2.1",
+    "final": "4.2.1",
+    "scope": "retired",
+    "rationale": "Local training with the gcloud ml-engine CLI is a retired product detail (Cloud ML Engine is now Vertex AI); 4.2 is the nearest objective and the legacy status is retained.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "385": {
+    "decision": "change",
+    "previous": "2.3.2",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "Knowing which Dataflow SDK class runs a pipeline locally (DirectPipelineRunner, now DirectRunner in Apache Beam) is service knowledge for building pipelines: \"Identifying the services (e.g., Dataflow, Apache Beam ...)\". Local runs support testing, so 2.3 CI/CD stays secondary.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "386": {
+    "decision": "keep",
+    "previous": "2.2.2",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "The Dataflow SDKs becoming Apache Beam is service knowledge under \"Identifying the services (e.g., Dataflow, Apache Beam ...)\". A historical fact, so confidence stays low.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "394": {
+    "decision": "keep",
+    "previous": "2.2.2",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "Statements about what a Dataflow pipeline is (a set of operations, a data processing job, a directed graph of steps) test the Beam pipeline model under \"Identifying the services (e.g., Dataflow, Apache Beam ...)\". Pass 1's lead for 4.3 came only from the word \"share\" in option D.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "399": {
+    "decision": "change",
+    "previous": "5.1.3",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "The required parameters of the Dataproc projects.regions.clusters.create call are Dataproc service knowledge: \"Identifying the services (e.g., ... Dataproc ...)\". The question is not about choosing persistent or job-based clusters, so 5.1 stays secondary only.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "402": {
+    "decision": "keep",
+    "previous": "2.1.3",
+    "final": "2.1.3",
+    "scope": "direct",
+    "rationale": "Reaching the YARN web interface through a SOCKS proxy is \"Networking fundamentals\". Pass 1's lead for 5.1 came only from \"Dataproc cluster\".",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "403": {
+    "decision": "keep",
+    "previous": "2.2.2",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "Dataproc as a managed Apache Hadoop and Apache Spark service is a product definition under \"Identifying the services (e.g., ... Dataproc, Apache Spark, Hadoop ecosystem ...)\".",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "405": {
+    "decision": "change",
+    "previous": "5.1.3",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "The --properties format (file_prefix:property=value) for updating cluster configuration files is Dataproc service knowledge: \"Identifying the services (e.g., ... Dataproc ...)\". It is not a persistent or job-based cluster decision, so 5.1 stays secondary only.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "407": {
+    "decision": "keep",
+    "previous": "5.1.1",
+    "final": "5.1.1",
+    "scope": "dated",
+    "rationale": "Dataproc charging only for what is used relates to \"Minimizing costs per required business need for data\". Outdated context: the keyed minute-by-minute billing is a dated pricing detail (Dataproc is now billed per second), so the question tests dated pricing knowledge.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "408": {
+    "decision": "keep",
+    "previous": "2.2.2",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "Where the YARN ResourceManager and HDFS NameNode interfaces run (the master node) is Dataproc architecture knowledge under \"Identifying the services (e.g., ... Dataproc ...)\". Pass 1's lead for 5.1 came only from \"Dataproc cluster\".",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "409": {
+    "decision": "change",
+    "previous": "5.1.3",
+    "final": "2.2.2",
+    "scope": "direct",
+    "rationale": "Ways to customise the software on Dataproc cluster instances (initialization actions, cluster properties, changes on the master node) are Dataproc service knowledge: \"Identifying the services (e.g., ... Dataproc ...)\". It is not a persistent or job-based cluster decision, so 5.1 stays secondary only.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "410": {
+    "decision": "keep",
+    "previous": "2.1.3",
+    "final": "2.1.3",
+    "scope": "direct",
+    "rationale": "Securing browser traffic to Dataproc web interfaces with an SSH tunnel is \"Networking fundamentals\".",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "411": {
+    "decision": "keep",
+    "previous": "3.1.2",
+    "final": "3.1.2",
+    "scope": "direct",
+    "rationale": "Bigtable routing client requests through a front-end server is Bigtable architecture knowledge, nearest to \"Choosing managed services (e.g., ... Bigtable ...)\". An architecture detail, so confidence stays low.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   },
+   "426": {
+    "decision": "keep",
+    "previous": "3.1.2",
+    "final": "3.1.2",
+    "scope": "direct",
+    "rationale": "The HBase shell as the command-line tool for Bigtable administration is Bigtable service knowledge under \"Choosing managed services (e.g., ... Bigtable ...)\". A tooling detail, so confidence stays low.",
+    "approved_by": "human reviewer",
+    "approved_at": "2026-11-28",
+    "source": "pde_mapping_decisions.tsv"
+   }
+  },
+  "reviewer": "Passes 2-4: local review in Cursor (AI-assisted, no external services), not human verification. Low-confidence decisions: approved by the human reviewer.",
+  "concepts_without_questions": [
+   "pde-1.2-2",
+   "pde-1.3-1",
+   "pde-3.3-3",
+   "pde-4.3-3"
+  ]
+ },
+ "legacy": {
+  "current": 371,
+  "renamed_service": 36,
+  "renamed_terminology": 38,
+  "deprecated_feature": 9,
+  "possibly_outdated": 15
+ },
+ "final": {
+  "sources": [
+   {
+    "id": "pdf",
+    "name": "CertyIQ PDE Question Bank PDF (Third-Party)",
+    "kind": "pdf",
+    "occurrences": 469,
+    "only": 469
+   }
+  ],
+  "sourceOccurrences": 469,
+  "pdfSourceQuestions": 469,
+  "websiteSourceQuestions": 0,
+  "confirmedOverlap": 0,
+  "uniqueQuestions": 469,
+  "pdfOnly": 469,
+  "websiteOnly": 0,
+  "identityHolds": true,
+  "intraSourceMerged": 0,
+  "withImages": 11,
+  "multiSelect": 31,
+  "byVerification": {
+   "contested": 17,
+   "source_key": 452
+  },
+  "byLegacy": {
+   "current": 371,
+   "deprecated_feature": 9,
+   "possibly_outdated": 15,
+   "renamed_service": 36,
+   "renamed_terminology": 38
+  },
+  "byDomain": {
+   "1": 96,
+   "2": 115,
+   "3": 99,
+   "4": 89,
+   "5": 70
+  },
+  "duplicateCandidates": {
+   "pending": 38
+  },
+  "openReviewItems": 143
+ },
+ "rebuild": {
+  "groups": 469,
+  "created": 469,
+  "merged": 0,
+  "retired": 0,
+  "rebuilt": 469
+ },
+ "import_run": 2,
+ "bank_hash": "ae1f6295da31085bff2835d5ac314331adbde58318b12f8677fa37fd8cac2f53",
+ "version_id": "ver_pde_2026",
+ "version_status": "draft",
+ "pmle_unchanged": true,
+ "pmle": {
+  "status": "published",
+  "storedFingerprint": "2e6820de584b965d80ccd92b367c2a99216c9541c4388de005b10859bbd1174d",
+  "contentFingerprint": "2e6820de584b965d80ccd92b367c2a99216c9541c4388de005b10859bbd1174d",
+  "updatedAt": "2026-11-28T18:46:38.218Z",
+  "counts": {
+   "questions": 339,
+   "occurrences": 677,
+   "claims": 1029,
+   "explanations": 964,
+   "domains": 6,
+   "objectives": 14,
+   "concepts": 149,
+   "duplicates": 406
+  }
+ }
+}

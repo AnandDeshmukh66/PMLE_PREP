@@ -21,7 +21,7 @@ export type VerificationResult = {
 
 export const VERIFICATION_LABEL: Record<Verification, string> = {
   verified: "Verified",
-  source_key: "Single-source key",
+  source_key: "Source key (unverified)",
   user_verified: "Verified by you",
   contested: "Contested",
   conflict: "Answer conflict",
@@ -30,15 +30,21 @@ export const VERIFICATION_LABEL: Record<Verification, string> = {
 
 export const VERIFICATION_HELP: Record<Verification, string> = {
   verified: "Answer keys from two or more independent sources agree, and the community vote does not dispute them.",
-  source_key: "Only one source provides a key, and nothing contradicts it.",
+  source_key: "Provided by a single third-party source and not contradicted, but not independently verified or officially endorsed.",
   user_verified: "You resolved this answer in the review queue.",
-  contested: "Keys agree, but an original source key dissents or the community vote is nearly tied. Feedback is provisional.",
+  contested: "A key exists, but evidence disputes it (a dissenting original key, a nearly tied community vote, or the source's own explanation or duplicate copy). Feedback is provisional.",
   conflict: "Sources publish different answers. Feedback is provisional until resolved.",
   unknown: "No source provides an answer.",
 };
 
 /** Answer keys published by a source. "source_key" is the generic kind written by the ingestion pipeline. */
 const KEY_KINDS = new Set(["pdf_key", "examprepper_answer", "source_key"]);
+
+/**
+ * Evidence from an offline answer audit that disputes a key without being a key itself: the source's explanation
+ * argues for other options, the source prints the same question again with another key, or a reviewer flagged it.
+ */
+export const DISSENT_KINDS = new Set(["explanation_key", "duplicate_key", "audit_flag"]);
 
 /** Which source published a key: the sourceKey prefix ("pdf-2027:12" -> "pdf-2027"), else the legacy kind. */
 function keySource(c: ClaimInput): string {
@@ -62,11 +68,16 @@ export function computeVerification(claims: ClaimInput[]): VerificationResult {
   const etKey = claims.find((c) => c.kind === "examtopics_key" && !c.unmappable && c.labels.length);
   const keys = claims.filter((c) => KEY_KINDS.has(c.kind) && !c.incomplete && !c.unmappable && c.labels.length);
   const partialKeys = claims.filter((c) => KEY_KINDS.has(c.kind) && c.incomplete && c.labels.length);
+  const dissents = claims.filter((c) => DISSENT_KINDS.has(c.kind) && !c.unmappable && c.labels.length);
 
   if (override) {
     return { status: "user_verified", correct: sortedLabels(override.labels), provisional: sortedLabels(override.labels), note: "Resolved manually in the review queue." };
   }
   if (!keys.length) {
+    const completes = partialKeys.length ? dissents.find((d) => d.kind === "explanation_key" && partialKeys.every((p) => p.labels.every((l) => d.labels.includes(l)))) : undefined;
+    if (completes) {
+      return { status: "contested", correct: null, provisional: sortedLabels(completes.labels), note: `The source's key (${fmt(partialKeys[0].labels)}) is incomplete for this multi-select question; its explanation names ${fmt(completes.labels)}.` };
+    }
     const fallback = community ?? etKey ?? partialKeys[0];
     if (!fallback) return { status: "unknown", correct: null, provisional: null, note: "No source provides an answer key." };
     return { status: "contested", correct: null, provisional: sortedLabels(fallback.labels), note: "No complete answer key; only weaker claims exist." };
@@ -87,6 +98,17 @@ export function computeVerification(claims: ClaimInput[]): VerificationResult {
     if (!sortedLabels(p.labels).every((l) => agreed.includes(l))) {
       return { status: "conflict", correct: null, provisional: agreed, note: `Partial key (${fmt(p.labels)}) is not contained in ${fmt(agreed)}.` };
     }
+  }
+  for (const d of dissents) {
+    if (d.kind === "audit_flag") {
+      return { status: "contested", correct: null, provisional: agreed, note: `An answer audit found the source's key (${fmt(agreed)}) questionable or self-contradictory.` };
+    }
+    if (labelSig(d.labels) === agreedSig) continue;
+    const note =
+      d.kind === "explanation_key"
+        ? `The source's own explanation argues for ${fmt(d.labels)}, not its printed key (${fmt(agreed)}).`
+        : `The source prints this question again with a different key (${fmt(d.labels)} in this question's option order, instead of ${fmt(agreed)}).`;
+    return { status: "contested", correct: null, provisional: agreed, note };
   }
   if (etKey && labelSig(etKey.labels) !== agreedSig) {
     return { status: "contested", correct: null, provisional: agreed, note: `ExamTopics' original key (${fmt(etKey.labels)}) differs from the published answer (${fmt(agreed)}).` };

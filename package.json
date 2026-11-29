@@ -21,7 +21,11 @@
     "backup": "tsx scripts/backup-db.ts",
     "ingest:python": "../.venv/bin/python scripts/pipeline.py",
     "ingest:db": "tsx scripts/import-db.ts",
-    "ingest": "npm run ingest:python && npm run ingest:db"
+    "ingest": "npm run ingest:python && npm run ingest:db",
+    "pde:bank": "for s in extract_guide extract_questions audit_answers map_domains finalize_mappings build_bank; do ../.venv/bin/python scripts/pde/$s.py || exit 1; done",
+    "pde:import": "tsx scripts/import-cert.ts --cert pde --version ver_pde_2026 --label 2026 --bank data/pde/processed/pde_bank.json",
+    "pde:preflight": "tsx scripts/publish-cert.ts --version ver_pde_2026 --expect-questions 469",
+    "pde:publish": "tsx scripts/publish-cert.ts --version ver_pde_2026 --expect-questions 469 --confirm-publish"
   },
   "dependencies": {
     "@neon/config": "^1.11.3",

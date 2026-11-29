@@ -449,13 +449,13 @@ async function Questions({ ctx, filter, page, search }: { ctx: Ctx; filter: stri
               <ul className="mt-2 space-y-0.5 text-xs">
                 {q.options.map((o) => (
                   <li key={o.label} className={cn(shown.includes(o.label) ? (correct ? "text-ok" : "text-warn") : "text-muted")}>
-                    <span className="font-semibold">{o.label}.</span> {o.text}
+                    <span className="font-semibold">{o.label}.</span> {o.text.replace(/\[\[img:\d+\]\]/g, "[image]")}
                     {shown.includes(o.label) && <span className="ml-1 text-[10.5px]">{correct ? "(answer)" : "(provisional)"}</span>}
                   </li>
                 ))}
                 {q.options.length === 0 && <li className="text-bad">No options extracted.</li>}
               </ul>
-              {q.explanations[0] && <p className="mt-2 line-clamp-3 text-[11.5px] text-faint">Explanation: {q.explanations[0].content}</p>}
+              {q.explanations[0] && <p className="mt-2 line-clamp-3 text-[11.5px] text-faint">Explanation: {q.explanations[0].content.replace(/\[\[img:\d+\]\]/g, "[image]")}</p>}
               {q.issues.length > 0 && (
                 <ul className="mt-2 space-y-0.5 text-[11.5px]">
                   {q.issues.map((i) => (
@@ -620,7 +620,7 @@ async function Answers({ ctx }: { ctx: Ctx }) {
               <ul className="mt-2 grid gap-x-4 gap-y-0.5 text-xs text-muted md:grid-cols-2">
                 {q.options.map((o) => (
                   <li key={o.label} className="line-clamp-2">
-                    <span className="font-semibold text-fg-2">{o.label}.</span> {o.text}
+                    <span className="font-semibold text-fg-2">{o.label}.</span> {o.text.replace(/\[\[img:\d+\]\]/g, "[image]")}
                   </li>
                 ))}
               </ul>

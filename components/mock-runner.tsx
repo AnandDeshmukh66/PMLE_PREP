@@ -5,9 +5,10 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { Bookmark, ChevronLeft, ChevronRight, Clock, Send } from "lucide-react";
 import { submitMock } from "@/lib/actions";
 import { enqueue, flush, pendingEntries, useAfterMount, useSyncStatus } from "@/lib/sync-client";
+import { selectInstruction } from "@/lib/select-instruction";
 import { cn, fmtClock } from "@/lib/utils";
 import type { CardImage } from "@/lib/exhibits";
-import { StemText } from "./question-card";
+import { ExhibitText, StemText } from "./question-card";
 import { Button, Card, Kbd } from "./ui";
 
 export type MockQuestion = {
@@ -197,7 +198,7 @@ export function MockRunner({
             <span className="font-semibold text-fg" data-testid="mock-position">
               Question {index + 1} of {questions.length}
             </span>
-            {q.multiSelect && <span className="rounded-md bg-violet-soft px-1.5 py-0.5 text-[11px] text-accent-2">Choose {q.selectCount}</span>}
+            {q.multiSelect && <span className="rounded-md bg-violet-soft px-1.5 py-0.5 text-[11px] text-accent-2">{selectInstruction(q.stem, q.selectCount)}</span>}
             <button type="button" onClick={toggleMark} className={cn("ml-auto flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px]", marks[q.id] ? "border-accent/40 bg-accent-soft text-accent" : "border-line text-muted hover:text-fg-2")} aria-pressed={!!marks[q.id]} data-testid="mock-mark">
               <Bookmark className="size-3" /> {marks[q.id] ? "Marked for review" : "Mark for review"}
             </button>
@@ -218,7 +219,9 @@ export function MockRunner({
                     className={cn("flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors", on ? "border-accent/60 bg-accent-soft" : "border-line bg-surface-2/60 hover:border-line-2 hover:bg-surface-2")}
                   >
                     <span className={cn("mt-px flex size-6 shrink-0 items-center justify-center text-[11px] font-semibold", q.multiSelect ? "rounded-md" : "rounded-full", on ? "bg-accent text-white" : "bg-white/[0.06] text-muted")}>{o.label}</span>
-                    <span className="prose-q flex-1 text-[13.5px] text-fg-2">{o.text}</span>
+                    <span className="prose-q min-w-0 flex-1 text-[13.5px] text-fg-2">
+                      <ExhibitText text={o.text} images={q.images} />
+                    </span>
                   </button>
                 );
               })}
