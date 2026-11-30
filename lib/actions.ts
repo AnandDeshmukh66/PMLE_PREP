@@ -130,7 +130,7 @@ export async function submitAnswer(input: z.input<typeof AnswerInput>): Promise<
         });
         if (d.sessionId) {
           await tx.sessionQuestion.updateMany({
-            where: { sessionId: d.sessionId, questionId: q.id },
+            where: { sessionId: d.sessionId, questionId: q.id, session: { userId: user.id, status: "active" } },
             data: { selectedLabels: JSON.stringify(selected), answeredAt: new Date(), isCorrect: g.isCorrect, provisionalCorrect: g.provisionalCorrect, partial: g.partial, elapsedMs: { increment: elapsedMs } },
           });
         }
@@ -429,7 +429,7 @@ export async function saveMockAnswer(input: z.input<typeof MockAnswerInput>): Pr
     const at = new Date(d.rev);
     const labels = sortedLabels(d.selected);
     const r = await prisma.sessionQuestion.updateMany({
-      where: { sessionId: d.sessionId, questionId: d.questionId, OR: [{ answerClientAt: null }, { answerClientAt: { lt: at } }] },
+      where: { sessionId: d.sessionId, questionId: d.questionId, session: { userId: user.id, status: "active" }, OR: [{ answerClientAt: null }, { answerClientAt: { lt: at } }] },
       data: { selectedLabels: labels.length ? JSON.stringify(labels) : null, answeredAt: labels.length ? new Date() : null, answerClientAt: at, elapsedMs: { increment: Math.min(d.elapsedDeltaMs ?? 0, 30 * 60 * 1000) } },
     });
     if (!r.count) {

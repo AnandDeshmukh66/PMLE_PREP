@@ -5,7 +5,15 @@ import os from "node:os";
  * opening the dev server via the machine's network address (the "Network:" URL it prints) renders
  * pages that never hydrate: everything is visible but no button responds.
  */
-export function devOrigins(interfaces: NodeJS.Dict<os.NetworkInterfaceInfo[]> = os.networkInterfaces(), hostname = os.hostname(), extra = process.env.DEV_ALLOWED_ORIGINS): string[] {
+function safeNetworkInterfaces(): NodeJS.Dict<os.NetworkInterfaceInfo[]> {
+  try {
+    return os.networkInterfaces();
+  } catch {
+    return {};
+  }
+}
+
+export function devOrigins(interfaces: NodeJS.Dict<os.NetworkInterfaceInfo[]> = safeNetworkInterfaces(), hostname = os.hostname(), extra = process.env.DEV_ALLOWED_ORIGINS): string[] {
   const own = Object.values(interfaces)
     .flat()
     .filter((i): i is os.NetworkInterfaceInfo => !!i && !i.internal && i.family === "IPv4")

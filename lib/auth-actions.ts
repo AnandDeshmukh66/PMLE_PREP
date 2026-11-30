@@ -40,9 +40,14 @@ export async function loginAction(_prev: LoginState, form: FormData): Promise<Lo
   const cfg = authConfig();
   const check = checkLoginEmail(raw, cfg);
   if (!check.ok) return { error: check.reason, email: raw };
-  const user = await findOrCreateUser(check.email);
-  await startSession(user.id);
-  await prisma.authSession.deleteMany({ where: { expiresAt: { lt: new Date() } } });
+  try {
+    const user = await findOrCreateUser(check.email);
+    await startSession(user.id);
+    await prisma.authSession.deleteMany({ where: { expiresAt: { lt: new Date() } } }).catch(() => {});
+  } catch (e) {
+    console.error("[auth] sign-in failed:", e instanceof Error ? e.message : e);
+    return { error: "Unable to connect to the database right now. Wait a few seconds and try again.", email: raw };
+  }
   redirect(next);
 }
 

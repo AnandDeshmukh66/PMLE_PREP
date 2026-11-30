@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
+    "dev": "node scripts/db.mjs ensure && next dev -p 3000",
     "build": "node scripts/db.mjs generate && next build",
     "start": "next start",
     "lint": "eslint .",
@@ -12,6 +12,7 @@
     "test:e2e": "playwright test",
     "postinstall": "node scripts/db.mjs generate",
     "setup": "node scripts/db.mjs migrate deploy && node scripts/db.mjs generate && tsx scripts/import-db.ts --publish",
+    "db:check": "node scripts/db-check.mjs",
     "db:migrate": "node scripts/db.mjs migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:generate": "node scripts/db.mjs generate",

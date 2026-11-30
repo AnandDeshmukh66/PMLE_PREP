@@ -21,6 +21,11 @@ export function describeDatabase(u = url): string {
 }
 
 function createClient(): PrismaClient {
+  if (!url.trim() && process.env.NODE_ENV !== "test") {
+    throw new Error(
+      "DATABASE_URL is not set. Copy .env.example to .env, add the PostgreSQL connection string from the administrator, and run `npm run db:generate`.",
+    );
+  }
   // Persistent data lives in PostgreSQL; SQLite is for tests and deliberate offline work only, never a silent fallback.
   if (urlProvider === "sqlite" && process.env.NODE_ENV !== "test" && process.env.ALLOW_SQLITE !== "true") {
     throw new Error(
